@@ -1,204 +1,309 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arjun PV - Resume</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun PV — AI / Machine Learning Engineer Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; background: #e5e7eb; padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
-    .page { background: white; width: 210mm; min-height: 297mm; padding: 0; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); overflow: hidden; display: flex flex-row;}
-    @media print {
-      body { background: white; padding: 0; display: block; }
-      .page { box-shadow: none; width: auto; min-height: auto; page-break-after: always; display: flex; flex-direction: row;}
-      .no-print { display: none !important; }
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --rule: #e2e8f0;
+      --bg: #f1f5f9;
+      --paper: #ffffff;
     }
-    .col-left { width: 32%; background-color: #0d1117; color: white; padding: 2.5rem 1.5rem; float: left; min-height: 100%; box-sizing: border-box;}
-    .col-right { width: 68%; background-color: white; padding: 2.5rem 2rem; float: left; min-height: 100%; box-sizing: border-box;}
-    .section-title { font-weight: 700; color: #fbbf24; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
-    .section-title-dark { font-weight: 700; color: #111827; text-transform: uppercase; font-size: 1.1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
-    .item-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; color: #1e40af;}
-    .item-meta { font-size: 0.8rem; color: #6b7280; margin-bottom: 0.5rem; font-style: italic; }
-    .list-disc { padding-left: 1.2rem; }
-    .list-disc li { margin-bottom: 0.35rem; font-size: 0.9rem; color: #374151; }
-    .skill-badge { background: rgba(255,255,255,0.1); padding: 0.3rem 0.6rem; border-radius: 0.25rem; font-size: 0.75rem; display: inline-block; margin: 0.2rem 0.1rem; border: 1px solid rgba(255,255,255,0.2);}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+      padding: 24px 16px 48px;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .toolbar a, .toolbar button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ghost {
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      background: #fff;
+    }
+    .btn-ghost:hover { color: var(--ink); border-color: #94a3b8; }
+    .btn-primary {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #0f172a;
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sheet {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 14mm 15mm;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+    .contact {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.65;
+    }
+    .contact a { color: var(--ink); text-decoration: none; }
+    .contact a:hover { color: var(--accent); }
+    section { margin-bottom: 15px; }
+    h2 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    p.summary { font-size: 11.5px; color: #1e293b; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .item { margin-bottom: 10px; }
+    .item:last-child { margin-bottom: 0; }
+    .title { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .date { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); white-space: nowrap; }
+    ul { padding-left: 16px; margin-top: 3px; }
+    li { font-size: 11px; color: #334155; margin-bottom: 2.5px; }
+    .skills-grid { display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 11px; }
+    .skills-grid strong { color: var(--ink); }
+    .certs {
+      columns: 2;
+      column-gap: 20px;
+      font-size: 10.5px;
+      color: #334155;
+      list-style: disc;
+      padding-left: 16px;
+    }
+    .certs li { break-inside: avoid; margin-bottom: 3px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { border: none; box-shadow: none; padding: 10mm 12mm; min-height: auto; border-radius: 0; }
+    }
+    @media (max-width: 640px) {
+      .contact { text-align: left; }
+      .certs { columns: 1; }
+      .sheet { padding: 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="no-print mb-4 flex gap-4 w-full max-w-[210mm] justify-between items-center bg-white p-4 rounded-xl shadow-md border border-gray-200">
-    <a href="/" class="text-gray-600 hover:text-blue-600 font-medium transition flex items-center">
-      <i class="fa-solid fa-arrow-left mr-2"></i> Back to Portfolio
-    </a>
-    <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg shadow transition flex items-center">
-      <i class="fa-solid fa-print mr-2"></i> Print / Save as PDF
-    </button>
+  <div class="toolbar">
+    <a href="/" class="btn-ghost">&larr; Back to Portfolio</a>
+    <div class="actions">
+      <a href="/assets/aistudio/arjun_cv_605f33d8.pdf" download="Arjun_PV_AI_Resume.pdf" class="btn-accent">Download Original PDF</a>
+      <button type="button" onclick="window.print()" class="btn-primary">Print / Save as PDF</button>
+    </div>
   </div>
 
-  <!-- Page 1 -->
-  <div class="page flex flex-row w-full max-w-[210mm] min-h-[297mm]">
-    <div class="col-left">
-      <h1 class="text-4xl font-bold mb-2 tracking-tight">ARJUN PV</h1>
-      <p class="text-yellow-400 font-medium text-sm mb-1">AI & Data Science Engineer</p>
-      <p class="text-gray-400 text-xs italic mb-8">Python Dev • BTech 2024–2028</p>
-
-      <h2 class="section-title mt-8">Contact</h2>
-      <ul class="text-sm space-y-3 mb-8 text-gray-300">
-        <li class="flex items-start gap-2"><span class="text-yellow-400">■</span> Palakkad, Kerala, India</li>
-        <li class="flex items-start gap-2"><span class="text-yellow-400">✉</span> <a href="mailto:pvarjun527@gmail.com" class="hover:text-yellow-400 transition">pvarjun527@gmail.com</a></li>
-        <li class="flex items-start gap-2"><span class="text-yellow-400">in</span> <a href="https://www.linkedin.com/in/arjun-pv1312" class="hover:text-yellow-400 transition">linkedin.com/in/arjun-pv1312</a></li>
-        <li class="flex items-start gap-2"><span class="text-yellow-400">§</span> <a href="https://github.com/arjunpv1312" class="hover:text-yellow-400 transition">github.com/arjunpv1312</a></li>
-      </ul>
-
-      <h2 class="section-title">Education</h2>
-      <div class="mb-5">
-        <h3 class="font-bold text-sm text-white">BTech — AI & Data Science</h3>
-        <p class="text-xs text-gray-400 mb-1">JCT College of Engg & Tech</p>
-        <p class="text-xs text-gray-500 italic">Coimbatore • 2024–2028</p>
+  <main class="sheet">
+    <header>
+      <div>
+        <h1>ARJUN PV</h1>
+        <p class="role">AI / Machine Learning Engineer Intern</p>
       </div>
-      <div class="mb-8">
-        <h3 class="font-bold text-sm text-white">Plus Two — Science</h3>
-        <p class="text-xs text-gray-400 mb-1">Kerala State Board</p>
-        <p class="text-xs text-gray-500 italic">Kerala • 2022–2024</p>
+      <div class="contact">
+        <div>Palakkad, Kerala, India · +91 9946269473</div>
+        <div><a href="mailto:pvarjun527@gmail.com">pvarjun527@gmail.com</a></div>
+        <div>
+          <a href="https://www.linkedin.com/in/arjun-pv1312" target="_blank" rel="noopener">linkedin.com/in/arjun-pv1312</a> ·
+          <a href="https://github.com/arjunpv1312" target="_blank" rel="noopener">github.com/arjunpv1312</a>
+        </div>
       </div>
+    </header>
 
-      <h2 class="section-title">Technical Skills</h2>
-      <div class="mb-8 flex flex-wrap">
-        <span class="skill-badge">Python</span>
-        <span class="skill-badge">Machine Learning</span>
-        <span class="skill-badge">Generative AI</span>
-        <span class="skill-badge">Google Gemini AI</span>
-        <span class="skill-badge">AWS Cloud</span>
-        <span class="skill-badge">Data Analytics</span>
-        <span class="skill-badge">Prompt Eng</span>
-        <span class="skill-badge">HTML/CSS</span>
-        <span class="skill-badge">APIs & Auto</span>
-        <span class="skill-badge">AI App Dev</span>
-        <span class="skill-badge">Google AI Studio</span>
-        <span class="skill-badge">C++</span>
-      </div>
-
-      <h2 class="section-title">Quick Stats</h2>
-      <ul class="text-sm space-y-2 mb-8 text-gray-300">
-        <li><strong class="text-yellow-400">#57</strong> Nationally — Career Readiness</li>
-        <li><strong class="text-yellow-400">40K+</strong> Competitors — AI Buildathon</li>
-        <li><strong class="text-yellow-400">12+</strong> Verified Certifications</li>
-      </ul>
-    </div>
-    
-    <div class="col-right">
-      <div class="bg-blue-50 border border-blue-200 p-4 rounded mb-6">
-        <div class="text-xs font-bold text-blue-800 uppercase flex items-center gap-1 mb-1"><span class="text-yellow-500">★</span> FEATURED ACHIEVEMENT</div>
-        <h3 class="text-lg font-bold text-blue-700">Google Gemini Student Ambassador 2026</h3>
-        <p class="text-xs text-gray-600 italic mb-2">Google / Communique • May 2026–Present • Hybrid • JCT College, Coimbatore</p>
-        <p class="text-[0.85rem] text-gray-800 leading-relaxed">Competitive invite-only national program — selected among India's top students to represent Google Gemini AI on campus, drive AI literacy & bridge the gap between Google and the next generation of developers.</p>
-      </div>
-
-      <h2 class="section-title-dark">Professional Summary</h2>
-      <p class="text-[0.85rem] text-gray-700 mb-8 leading-relaxed">
-        Second-year BTech student in Artificial Intelligence & Data Science and Google Gemini Student Ambassador 2026 — an invite-only national recognition by Google. Skilled in Python, machine learning, generative AI and cloud technologies with 12+ verified certifications. Ranked #57 nationally in the Career Readiness Challenge 2026 among 40,000+ participants. Passionate about building real-world AI solutions through clean code, automation and intelligent systems.
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        Artificial Intelligence and Data Science undergraduate building machine learning, NLP, and Generative AI applications in Python with Flask, FastAPI, REST APIs, Celery/Redis, and the Gemini API (LLM) on Google Cloud Run. Ranked <strong>#57 nationally</strong> (top 1% of 5,000+) in the Career Readiness Challenge 2026 and won <strong>Most Deployable Project</strong> at Tech for Good 2026 over 23 teams.
       </p>
+    </section>
 
-      <h2 class="section-title-dark">Experience</h2>
-      <div class="mb-8">
-        <h3 class="item-title text-blue-600">Google Gemini Student Ambassador</h3>
-        <p class="item-meta">Google / Communique • JCT College of Engg • <span class="float-right text-gray-500">May 2026 – Present</span></p>
-        <ul class="list-disc list-outside ml-4 text-gray-700 space-y-1">
-          <li>Representing Google Gemini AI on campus — competitive, invite-only national program</li>
-          <li>Driving AI awareness & workshops, engaging peers with Google's latest AI ecosystem</li>
-          <li>Serving as direct liaison between Google and the student community at JCT College</li>
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="row">
+          <span class="title">B.Tech, Artificial Intelligence &amp; Data Science — JCT College of Engineering and Technology, Coimbatore</span>
+          <span class="date">2024 – 2028 | CGPA: 8.01/10</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="row">
+          <span class="sub"><strong>HSE (Science)</strong> — GHSS Kadambur, Kerala (87.1%) &nbsp;|&nbsp; <strong>SSLC</strong> — GHSS Kadambur, Kerala (79%)</span>
+          <span class="date">2022 – 2024 / 2022</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div><strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, HTML5/CSS3</div>
+        <div><strong>AI &amp; ML:</strong> Scikit-learn, TF-IDF, NLTK, VADER, TextBlob, Feature Engineering, Stratified k-Fold CV, ROC-AUC, Model Evaluation</div>
+        <div><strong>Generative AI:</strong> Gemini API, Prompt Engineering, Few-Shot Prompting, LLM Fallback Design, Retry &amp; Rate-Limit Handling, Google AI Studio</div>
+        <div><strong>Engineering &amp; Cloud:</strong> Flask, FastAPI, Express, REST API Design, React 19, Node.js, Celery, Redis, WebSockets, PostgreSQL 16, Docker, Docker Compose, Google Cloud Run, Render, Git/GitHub</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience &amp; Leadership</h2>
+      <div class="item">
+        <div class="row">
+          <span class="title">AI &amp; Data Science Intern — Horizon TechX</span>
+          <span class="date">May 27 – Jun 28, 2026 · Remote</span>
+        </div>
+        <ul>
+          <li>Built <strong>Lumiq</strong>, a Flask + Scikit-learn platform automating EDA, sentiment classification, and PDF/Excel reporting for uploaded CSV datasets; deployed to Render in a multi-stage Docker image with UptimeRobot monitoring.</li>
+          <li>Benchmarked four TF-IDF classifiers (Complement NB, Logistic Regression, SGD, Linear SVM) under stratified 3-fold CV; best model reached <strong>94.2% F1</strong> and <strong>0.964 ROC-AUC</strong> on an 80/20 stratified split, served via <code>/predict</code>.</li>
+          <li>Engineered an async Celery + Redis job pipeline on PostgreSQL 16 with Alembic migrations, Flask-SocketIO live progress streaming, CSRF protection, and per-endpoint rate limiting.</li>
         </ul>
       </div>
 
-      <h2 class="section-title-dark">Projects</h2>
-      <div class="mb-5">
-        <h3 class="font-bold text-gray-800 text-[0.95rem]">Personal Portfolio Website</h3>
-        <p class="item-meta">HTML • CSS • JavaScript • <span class="float-right text-gray-500">2026</span></p>
-        <ul class="list-disc list-outside ml-4 text-gray-700 space-y-1">
-          <li>Designed & built a fully responsive portfolio from scratch; deployed independently</li>
-        </ul>
-      </div>
-      
-      <div class="mb-5">
-        <h3 class="font-bold text-gray-800 text-[0.95rem]">Google AI Studio App Deployment</h3>
-        <p class="item-meta">GUVI • HCL • Google for Education • <span class="float-right text-gray-500">2026</span></p>
-        <ul class="list-disc list-outside ml-4 text-gray-700 space-y-1">
-          <li>Built & deployed a functional AI-powered application using Google AI Studio</li>
-          <li>Hands-on experience with API integration, prompt design & deployment pipelines</li>
+      <div class="item">
+        <div class="row">
+          <span class="title">Web Development Intern — InAmigos Foundation</span>
+          <span class="date">May 20 – Jun 3, 2026 · Remote</span>
+        </div>
+        <ul>
+          <li>Built and deployed <strong>AI Interview Coach</strong> (React 19 / TypeScript + Express + Gemini API) on Google Cloud Run in a two-week sprint with real-time scored feedback across 11 company question banks.</li>
+          <li>Implemented a 5-model Gemini fallback chain with API-key rotation on HTTP 429 responses so interview sessions finish without quota failures.</li>
         </ul>
       </div>
 
-      <div class="mb-8">
-        <h3 class="font-bold text-gray-800 text-[0.95rem]">AI & ML Project — In Progress</h3>
-        <p class="item-meta">Python • Machine Learning • <span class="float-right text-gray-500">2026 (Ongoing)</span></p>
-        <ul class="list-disc list-outside ml-4 text-gray-700 space-y-1">
-          <li>Active Python/ML project automating a real-world workflow using AI logic</li>
-          <li>Practising modular code, iterative debugging & production-ready development</li>
+      <div class="item">
+        <div class="row">
+          <span class="title">Campus Mantri — GeeksforGeeks &nbsp;|&nbsp; Google Gemini Student Ambassador</span>
+          <span class="date">May / Jun 2026 – Present</span>
+        </div>
+        <ul>
+          <li>Official campus representative for GeeksforGeeks (6-month tenure) and invite-only Google Gemini Student Ambassador at JCT College, leading technical events and AI workshops.</li>
+          <li>Also appointed Internshala Student Partner (ISP 58), NayePankh Campus Ambassador Intern, and InAmigos Content Writer Intern (signed Jun 30, 2026).</li>
         </ul>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Page 2 -->
-  <div class="page flex flex-row w-full max-w-[210mm] min-h-[297mm]">
-    <div class="col-left pt-12">
-      <h2 class="section-title">Certifications</h2>
-      <ul class="text-sm space-y-2 mb-8 text-gray-300 ml-4 list-disc">
-        <li>Python Coder — Kaggle</li>
-        <li>Google AI Studio — GUVI</li>
-        <li>Generative AI — GenAI Tech</li>
-        <li>Intro GenAI & Agents</li>
-        <li>Create Your AI Tools</li>
-        <li>Claude Code — Anthropic</li>
-        <li>AWS Cloud — Amazon</li>
-        <li>Microsoft Data Analytics</li>
-        <li>AI Workshop Completion</li>
-        <li>Mindluster Certification</li>
-        <li><span class="text-yellow-400">★</span> Google Gemini Ambassador</li>
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="item">
+        <div class="row">
+          <span class="title">Lumiq — AI Data Analysis &amp; Sentiment Platform</span>
+          <span class="date">Flask · Scikit-learn · Celery · Redis · PostgreSQL · Docker</span>
+        </div>
+        <ul>
+          <li>Async CSV analysis pipeline achieving 94.2% weighted F1 and 0.964 ROC-AUC via a live <code>/predict</code> inference endpoint with automated PDF/Excel exports.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <span class="title">Ulavan Connect — WhatsApp AI Price Verification for Turmeric Farmers</span>
+          <span class="date">Most Deployable Project · Tech for Good 2026 (23 teams)</span>
+        </div>
+        <ul>
+          <li>Team of 3. Built the Gemini prompt-chaining pipeline extracting turmeric variety and trader price from Tamil voice/text, classifying offers against AGMARKNET / data.gov.in with a 30-day backup price cache, wired to FastAPI <code>/verify-price</code> on Google Cloud Run.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <span class="title">AI Resume Analyzer Pro — ATS Resume Analysis Platform</span>
+          <span class="date">React 19 · TypeScript · Express · Tesseract OCR</span>
+        </div>
+        <ul>
+          <li>Engineered a privacy-first full-stack platform with 14 REST endpoints parsing PDF, DOCX, TXT, and XLSX uploads (OCR fallback) and deterministic ATS scoring rules with zero server-side retention.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Certifications &amp; Honors</h2>
+      <ul class="certs">
+        <li>Career Readiness Challenge 2026 — Rank #57 (upDt)</li>
+        <li>India AI Impact Buildathon — 40K+ peers (HCL GUVI)</li>
+        <li>HCL GUVI AI Blogathon — Chennai 2026</li>
+        <li>Google AI Studio App Deployment — HCL GUVI / Google</li>
+        <li>Generative AI with Diffusion Models — AWS</li>
+        <li>AWS Certified Cloud Practitioner Practice Set — AWS</li>
+        <li>Introduction to Generative AI and Agents — Microsoft</li>
+        <li>Get Started with Microsoft Data Analytics — Microsoft</li>
+        <li>Get Started Building with Power BI — Microsoft</li>
+        <li>Explore Machine Learning using Python — Infosys Springboard</li>
+        <li>Claude Code: The Coding Assistant — Analytics Vidhya</li>
+        <li>Vibe Coding with Replit &amp; Windsurf — Analytics Vidhya</li>
+        <li>Yuva AI for All — NASSCOM / IndiaAI</li>
+        <li>Python Course &amp; Python Coder Badge — Kaggle</li>
       </ul>
-    </div>
-    
-    <div class="col-right pt-12">
-      <h2 class="section-title-dark">Competitions & Achievements</h2>
-      <div class="mb-6">
-        <h3 class="font-bold text-gray-800">India AI Impact Buildathon</h3>
-        <p class="item-meta">HCL GUVI • India AI Impact Summit <span class="float-right text-gray-500">2026</span></p>
-        <ul class="list-disc list-outside ml-4 text-gray-700 space-y-1 text-[0.9rem]">
-          <li>Competed among 40,000+ participants nationwide in an AI innovation & product-building challenge</li>
-          <li>Applied end-to-end AI thinking: problem framing, solution design & prototype development</li>
-        </ul>
-      </div>
-
-      <div class="mb-8">
-        <h3 class="font-bold text-gray-800">Career Readiness Challenge</h3>
-        <p class="item-meta">upDt Education Technology <span class="float-right text-gray-500">2026</span></p>
-        <ul class="list-disc list-outside ml-4 text-gray-700 space-y-1 text-[0.9rem]">
-          <li>Achieved Rank #57 nationally — completed all challenge phases under competitive conditions</li>
-          <li>Demonstrated logical thinking, technical depth & professional readiness at national scale</li>
-        </ul>
-      </div>
-
-      <h2 class="section-title-dark">Key Strengths</h2>
-      <div class="grid grid-cols-2 gap-4 mb-4">
-        <div class="border border-green-200 bg-green-50/50 rounded p-4">
-          <h4 class="font-bold text-green-700 text-[0.95rem] mb-1">Self-Driven</h4>
-          <p class="text-[0.8rem] text-gray-600">12+ certifications earned independently alongside full-time academics</p>
-        </div>
-        <div class="border border-green-200 bg-green-50/50 rounded p-4">
-          <h4 class="font-bold text-green-700 text-[0.95rem] mb-1">Builder</h4>
-          <p class="text-[0.8rem] text-gray-600">Consistently ships real projects, not just theory</p>
-        </div>
-        <div class="border border-blue-200 bg-blue-50/50 rounded p-4">
-          <h4 class="font-bold text-blue-700 text-[0.95rem] mb-1">Competitor</h4>
-          <p class="text-[0.8rem] text-gray-600">Ranked #57 nationally among 40,000+ peers</p>
-        </div>
-        <div class="border border-blue-200 bg-blue-50/50 rounded p-4">
-          <h4 class="font-bold text-blue-700 text-[0.95rem] mb-1">Adaptable</h4>
-          <p class="text-[0.8rem] text-gray-600">Quick iteration across projects & competitive challenges</p>
-        </div>
-      </div>
-    </div>
-  </div>
+    </section>
+  </main>
 </body>
 </html>
