@@ -2,5 +2,7 @@
   "name": "Arjun PV - Portfolio",
   "description": "Personal portfolio website for Arjun PV, an AI & Data Science Engineer.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
