@@ -1,21 +1,40 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { FeaturedCarousel } from './components/FeaturedCarousel';
 import { AboutSection } from './components/AboutSection';
+import { TimelineSection } from './components/TimelineSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DocumentModal, type ActiveDocument } from './components/DocumentModal';
+import { ProjectModal } from './components/ProjectModal';
+import { PROJECTS } from './data/portfolio';
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof document === 'undefined') return true;
     return document.documentElement.classList.contains('dark');
   });
-  const [activeDoc, setActiveDoc] = useState<ActiveDocument | null>(null);
+
+  const [docList, setDocList] = useState<ActiveDocument[]>([]);
+  const [docIndex, setDocIndex] = useState<number | null>(null);
+  const [projectIndex, setProjectIndex] = useState<number | null>(null);
+
+  const openDocumentCollection = useCallback(
+    (docs: ActiveDocument[], index: number) => {
+      setDocList(docs);
+      setDocIndex(index);
+    },
+    []
+  );
+
+  const closeDocumentModal = useCallback(() => {
+    setDocIndex(null);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -79,14 +98,27 @@ export default function App() {
         <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
         <main>
           <Hero />
+          <FeaturedCarousel onOpenCollection={openDocumentCollection} />
           <AboutSection />
-          <ExperienceSection onOpenDocument={setActiveDoc} />
-          <ProjectsSection />
-          <CredentialsSection onOpenDocument={setActiveDoc} />
+          <TimelineSection onOpenCollection={openDocumentCollection} />
+          <ExperienceSection onOpenCollection={openDocumentCollection} />
+          <ProjectsSection onOpenProject={setProjectIndex} />
+          <CredentialsSection onOpenCollection={openDocumentCollection} />
           <ContactSection />
         </main>
         <Footer />
-        <DocumentModal doc={activeDoc} onClose={() => setActiveDoc(null)} />
+        <DocumentModal
+          items={docList}
+          currentIndex={docIndex}
+          onNavigate={setDocIndex}
+          onClose={closeDocumentModal}
+        />
+        <ProjectModal
+          projects={PROJECTS}
+          currentIndex={projectIndex}
+          onNavigate={setProjectIndex}
+          onClose={() => setProjectIndex(null)}
+        />
       </div>
     </MotionConfig>
   );

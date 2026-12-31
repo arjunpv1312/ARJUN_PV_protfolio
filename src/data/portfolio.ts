@@ -71,7 +71,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/arjun-pv1312',
   metrics: [
     { value: '#57', label: 'National Rank', context: 'Top 1% of 5,000+ · Career Readiness 2026' },
-    { value: '30+', label: 'Verified Credentials', context: 'Certifications, Awards & Proof Letters' },
+    { value: '40+', label: 'Verified Credentials', context: 'Certifications, Awards & Proof Letters' },
     { value: '40K+', label: 'Buildathon Peers', context: 'India AI Impact Summit 2026' },
     { value: '94.2%', label: 'Best Model F1', context: 'Lumiq NLP · 0.964 ROC-AUC' },
   ],
@@ -887,4 +887,224 @@ export const CREDENTIAL_FILTERS: { id: CredentialCategory; label: string }[] = [
   { id: 'data', label: 'Cloud & Data' },
   { id: 'internships', label: 'Internships & Leadership' },
   { id: 'competitions', label: 'Competitions & Quizzes' },
+];
+
+export const FEATURED_CREDENTIAL_IDS = [
+  'crc-2026',
+  'india-ai-buildathon',
+  'hcl-guvi-blogathon',
+  'horizon-techx-cert',
+  'inamigos-web-cert',
+  'gfg-offer',
+  'google-ai-studio',
+  'anthropic-claude-code-101',
+  'anthropic-intro-agent-skills',
+];
+
+export interface ProjectCaseDetail {
+  role: string;
+  architecture: string;
+  highlights: string[];
+}
+
+export const PROJECT_CASE_DETAILS: Record<string, ProjectCaseDetail> = {
+  lumiq: {
+    role: 'Solo ML & Full-Stack Intern · Horizon TechX',
+    architecture: 'CSV Upload → Flask REST API → Celery + Redis Worker → PostgreSQL 16 (Alembic) → Flask-SocketIO Live Progress → /predict & PDF/Excel Export',
+    highlights: [
+      'Benchmarked Complement Naive Bayes, Logistic Regression, SGD, and Linear SVM under stratified 3-fold cross-validation.',
+      'Best model achieved 94.2% weighted F1 and 0.964 ROC-AUC on an 80/20 stratified holdout split.',
+      'Added CSRF protection, per-endpoint rate limiting, multi-stage Docker build on Render, and UptimeRobot monitoring.',
+    ],
+  },
+  'ulavan-connect': {
+    role: 'Team of 3 · Gemini Pipeline, FastAPI & WhatsApp Integration',
+    architecture: 'Tamil Voice / Text on WhatsApp → FastAPI /verify-price Webhook → Gemini Prompt Chain → AGMARKNET / data.gov.in (+ 30-Day Cache) → Verdict Reply',
+    highlights: [
+      'Extracts turmeric variety and trader-quoted price directly from Tamil voice or text inputs.',
+      'Classifies each offer as Fair Price, Negotiate, or Too Low against live mandi rates with a resilient 30-day backup price file.',
+      'Won Most Deployable Project at Tech for Good 2026 competing against 23 teams; deployed on Google Cloud Run.',
+    ],
+  },
+  'ai-resume-pro': {
+    role: 'Full-Stack Developer & Designer',
+    architecture: 'React 19 + TypeScript Frontend → 14 Express REST Endpoints → PDF / DOCX / XLSX Parser (+ Tesseract OCR Fallback) → Deterministic ATS Rules & Gemini Analysis',
+    highlights: [
+      'Handles scanned PDFs gracefully via Tesseract OCR fallback rather than silently dropping text.',
+      'Deterministic scoring engine flags formatting issues, keyword gaps vs. job descriptions, generic filenames, and bullet quality.',
+      'Privacy-first design: zero server-side document retention after session completion, plus side-by-side version comparison.',
+    ],
+  },
+  'ai-interview-coach': {
+    role: 'Web Development Intern · InAmigos Foundation',
+    architecture: 'React 19 / TypeScript UI → Express API → 5-Model Gemini Fallback Chain (429 API-Key Rotation) → Scored Feedback',
+    highlights: [
+      'Shipped inside a two-week sprint and deployed live on Google Cloud Run.',
+      'Covers 11 company question banks with role-specific prompts and structured per-answer scoring.',
+      '5-model fallback chain rotates keys automatically on HTTP 429 quota limits so sessions complete reliably.',
+    ],
+  },
+  'student-management': {
+    role: 'Full-Stack Student Project',
+    architecture: 'Bootstrap Responsive Admin UI → Python Flask Routes → SQLite Relational Storage (CRUD + Search)',
+    highlights: [
+      'Implements full create, read, update, delete, and search workflows for student records.',
+      'Replaces error-prone spreadsheet administration with structured database constraints.',
+      'Clean mobile-ready layout for quick record lookup and editing.',
+    ],
+  },
+  shopperz: {
+    role: 'Frontend Developer',
+    architecture: 'Pure HTML5 + CSS3 + Vanilla JS → Auto-Sliding Hero, Product Grid & Cart State → GitHub Pages',
+    highlights: [
+      'Built from scratch with zero external JavaScript frameworks for fast load performance.',
+      'Includes animated auto-sliding hero banner, category product grid, shopping cart flow, and responsive mobile drawer.',
+      'Continuously hosted on GitHub Pages with clean static asset delivery.',
+    ],
+  },
+};
+
+export type SkillLevel = 'Advanced' | 'Intermediate' | 'Hands-On';
+
+export interface ProficiencySkill {
+  name: string;
+  category: 'Languages' | 'AI & ML' | 'Generative AI' | 'Engineering & Cloud';
+  level: SkillLevel;
+  percent: number;
+  note: string;
+}
+
+export const PROFICIENCY_SKILLS: ProficiencySkill[] = [
+  { name: 'Python', category: 'Languages', level: 'Advanced', percent: 92, note: 'ML pipelines, Flask, FastAPI, Celery & data tooling' },
+  { name: 'HTML5 / CSS3', category: 'Languages', level: 'Advanced', percent: 90, note: 'Responsive layouts, Tailwind CSS & accessibility' },
+  { name: 'TypeScript / JavaScript', category: 'Languages', level: 'Intermediate', percent: 78, note: 'React 19 frontends & Express REST backends' },
+  { name: 'SQL', category: 'Languages', level: 'Intermediate', percent: 74, note: 'PostgreSQL 16 schema design, SQLite & Alembic migrations' },
+  { name: 'Scikit-learn & TF-IDF', category: 'AI & ML', level: 'Advanced', percent: 84, note: 'Benchmarked classifiers, 3-fold CV & ROC-AUC (94.2% F1)' },
+  { name: 'NLTK / VADER / TextBlob', category: 'AI & ML', level: 'Intermediate', percent: 76, note: 'NLP preprocessing, tokenization & sentiment pipelines' },
+  { name: 'Model Evaluation & EDA', category: 'AI & ML', level: 'Advanced', percent: 82, note: 'Stratified holdouts, precision/recall/F1 & automated reporting' },
+  { name: 'Gemini API & Prompting', category: 'Generative AI', level: 'Advanced', percent: 88, note: 'Few-shot prompt chains, structured output & Google AI Studio' },
+  { name: 'LLM Fallback & Rate Limits', category: 'Generative AI', level: 'Intermediate', percent: 79, note: '5-model fallback routing & HTTP 429 key rotation' },
+  { name: 'AI Agent Workflows', category: 'Generative AI', level: 'Hands-On', percent: 68, note: 'Anthropic Claude Code & reusable agent skill design' },
+  { name: 'Flask & FastAPI', category: 'Engineering & Cloud', level: 'Advanced', percent: 86, note: 'REST APIs, /predict inference & WhatsApp webhook handlers' },
+  { name: 'React 19 & Express', category: 'Engineering & Cloud', level: 'Intermediate', percent: 78, note: 'Full-stack AI web apps with 14+ REST endpoints' },
+  { name: 'Celery, Redis & WebSockets', category: 'Engineering & Cloud', level: 'Intermediate', percent: 74, note: 'Async job queues & Flask-SocketIO live progress updates' },
+  { name: 'Docker & Google Cloud Run', category: 'Engineering & Cloud', level: 'Intermediate', percent: 75, note: 'Multi-stage containers, Render & Cloud Run deployments' },
+  { name: 'Git / GitHub & Tesseract OCR', category: 'Engineering & Cloud', level: 'Hands-On', percent: 72, note: 'Version control, CI workflows & scanned PDF OCR fallback' },
+];
+
+export type TimelineKind = 'all' | 'experience' | 'milestone' | 'education';
+
+export interface TimelineEvent {
+  id: string;
+  date: string;
+  title: string;
+  subtitle: string;
+  kind: Exclude<TimelineKind, 'all'>;
+  detail: string;
+  proofId?: string;
+}
+
+export const TIMELINE_EVENTS: TimelineEvent[] = [
+  {
+    id: 'tl-grad',
+    date: '2028 (Expected)',
+    title: 'B.Tech Graduation — AI & Data Science',
+    subtitle: 'JCT College of Engineering and Technology, Coimbatore',
+    kind: 'education',
+    detail: 'Currently maintaining 8.01 / 10 CGPA while shipping production ML and GenAI systems outside the curriculum.',
+  },
+  {
+    id: 'tl-gfg',
+    date: 'Jun 25, 2026',
+    title: 'GeeksforGeeks Campus Mantri',
+    subtitle: 'Official Representative · 6-Month Tenure',
+    kind: 'experience',
+    detail: 'Appointed campus lead coordinating coding events, workshops, and peer learning across JCT College.',
+    proofId: 'gfg-offer',
+  },
+  {
+    id: 'tl-horizon',
+    date: 'May – Jun 2026',
+    title: 'AI & Data Science Intern — Horizon TechX',
+    subtitle: 'Remote · Built Lumiq NLP Platform',
+    kind: 'experience',
+    detail: 'Shipped containerized Flask + Scikit-learn + Celery/Redis platform achieving 94.2% F1 and 0.964 ROC-AUC.',
+    proofId: 'horizon-techx-cert',
+  },
+  {
+    id: 'tl-inamigos',
+    date: 'May – Jun 2026',
+    title: 'Web Development Intern — InAmigos Foundation',
+    subtitle: 'Remote · Shipped AI Interview Coach',
+    kind: 'experience',
+    detail: 'Delivered a Gemini-powered mock interview platform on Google Cloud Run with a 5-model fallback chain.',
+    proofId: 'inamigos-web-cert',
+  },
+  {
+    id: 'tl-gemini',
+    date: 'May 2026 – Present',
+    title: 'Google Gemini Student Ambassador',
+    subtitle: 'Communique × Google · Invite-Only',
+    kind: 'experience',
+    detail: 'Leading Gemini workshops and bridging Google’s AI developer ecosystem with students on campus.',
+  },
+  {
+    id: 'tl-anthropic',
+    date: 'May 3, 2026',
+    title: 'Anthropic Dual Certification',
+    subtitle: 'Claude Code 101 & Introduction to Agent Skills',
+    kind: 'milestone',
+    detail: 'Completed two official Anthropic certifications covering agentic coding and reusable AI agent workflows.',
+    proofId: 'anthropic-claude-code-101',
+  },
+  {
+    id: 'tl-tech-for-good',
+    date: '2026',
+    title: 'Most Deployable Project — Tech for Good 2026',
+    subtitle: 'Ulavan Connect · 1st among 23 Teams',
+    kind: 'milestone',
+    detail: 'Built Tamil WhatsApp AI price verification for turmeric farmers powered by Gemini, FastAPI, and AGMARKNET.',
+  },
+  {
+    id: 'tl-crc',
+    date: 'Feb 28, 2026',
+    title: 'National Rank #57 — Career Readiness Challenge',
+    subtitle: 'Top 1% of 5,000+ · upDt Education Technology',
+    kind: 'milestone',
+    detail: 'Cleared all national aptitude and technical readiness assessment phases inside the top 1%.',
+    proofId: 'crc-2026',
+  },
+  {
+    id: 'tl-buildathon',
+    date: 'Feb 16, 2026',
+    title: 'India AI Impact Buildathon',
+    subtitle: 'HCL GUVI · 40,000+ Participants',
+    kind: 'milestone',
+    detail: 'Competed nationwide in AI problem-solving at the India AI Impact Summit 2026.',
+    proofId: 'india-ai-buildathon',
+  },
+  {
+    id: 'tl-btech-start',
+    date: '2024',
+    title: 'Started B.Tech in AI & Data Science',
+    subtitle: 'JCT College of Engineering and Technology',
+    kind: 'education',
+    detail: 'Began undergraduate engineering degree specializing in machine learning, algorithms, and data science.',
+  },
+  {
+    id: 'tl-hse',
+    date: '2022 – 2024',
+    title: 'Higher Secondary Education (HSE — Science)',
+    subtitle: 'GHSS Kadambur, Kerala · 87.1%',
+    kind: 'education',
+    detail: 'Built analytical foundations in mathematics, physics, and computer science.',
+  },
+  {
+    id: 'tl-sslc',
+    date: '2022',
+    title: 'Secondary School Leaving Certificate (SSLC)',
+    subtitle: 'GHSS Kadambur, Kerala · 79%',
+    kind: 'education',
+    detail: 'Completed secondary schooling in Kerala.',
+  },
 ];

@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { GraduationCap } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import {
+  PROFICIENCY_SKILLS,
+  PROFILE,
+  type SkillLevel,
+} from '../data/portfolio';
+
+type SkillFilter = 'All' | SkillLevel;
+const LEVEL_FILTERS: SkillFilter[] = ['All', 'Advanced', 'Intermediate', 'Hands-On'];
 
 export const AboutSection: React.FC = () => {
+  const [levelFilter, setLevelFilter] = useState<SkillFilter>('All');
+
+  const filteredSkills = useMemo(
+    () =>
+      levelFilter === 'All'
+        ? PROFICIENCY_SKILLS
+        : PROFICIENCY_SKILLS.filter((s) => s.level === levelFilter),
+    [levelFilter]
+  );
+
   return (
     <section
       id="about"
@@ -66,30 +83,67 @@ export const AboutSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Skills Matrix + Education Split */}
+        {/* Interactive Skills Matrix by Proficiency + Education Split */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Technical Expertise */}
           <div className="lg:col-span-7">
-            <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
-              Technical Expertise
-            </h3>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Tools and frameworks used across shipped internships and projects.
-            </p>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+                  Skills Matrix by Proficiency
+                </h3>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  Filter technologies used across shipped internships and projects.
+                </p>
+              </div>
+              <div
+                className="flex flex-wrap gap-1"
+                role="tablist"
+                aria-label="Filter skills by proficiency"
+              >
+                {LEVEL_FILTERS.map((level) => {
+                  const isActive = levelFilter === level;
+                  return (
+                    <button
+                      key={level}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setLevelFilter(level)}
+                      className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                        isActive
+                          ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
+                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white'
+                      }`}
+                    >
+                      {level}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-            <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
-              {PROFILE.skills.map((group) => (
-                <div key={group.category} className="py-4">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
-                      {group.category}
-                    </h4>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      {group.detail}
+            <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border-y border-slate-200 py-5 dark:border-white/10 sm:grid-cols-2">
+              {filteredSkills.map((skill) => (
+                <div key={skill.name} className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                      {skill.name}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-sky-700 dark:text-sky-400">
+                      {skill.level}
                     </span>
                   </div>
-                  <p className="mt-2 font-mono text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                    {group.items}
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.percent}%` }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full rounded-full bg-sky-600 dark:bg-sky-400"
+                    />
+                  </div>
+                  <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                    {skill.category} · {skill.note}
                   </p>
                 </div>
               ))}
@@ -106,7 +160,7 @@ export const AboutSection: React.FC = () => {
               Academic foundation in AI, mathematics, and science.
             </p>
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-6 space-y-4">
               {PROFILE.education.map((edu) => (
                 <div
                   key={edu.degree}

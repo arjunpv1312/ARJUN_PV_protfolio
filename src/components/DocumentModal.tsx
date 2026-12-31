@@ -1,6 +1,13 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Download, ExternalLink, FileText, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  ExternalLink,
+  FileText,
+  X,
+} from 'lucide-react';
 import type { DocType } from '../data/portfolio';
 
 export interface ActiveDocument {
@@ -13,29 +20,52 @@ export interface ActiveDocument {
 }
 
 interface DocumentModalProps {
-  doc: ActiveDocument | null;
+  items: ActiveDocument[];
+  currentIndex: number | null;
+  onNavigate: (nextIndex: number) => void;
   onClose: () => void;
 }
 
-export const DocumentModal: React.FC<DocumentModalProps> = ({ doc, onClose }) => {
+export const DocumentModal: React.FC<DocumentModalProps> = ({
+  items,
+  currentIndex,
+  onNavigate,
+  onClose,
+}) => {
+  const isOpen = currentIndex !== null && items[currentIndex] !== undefined;
+  const doc = isOpen ? items[currentIndex] : null;
+  const hasMultiple = items.length > 1;
+
+  const goPrev = () => {
+    if (currentIndex === null || !hasMultiple) return;
+    onNavigate((currentIndex - 1 + items.length) % items.length);
+  };
+
+  const goNext = () => {
+    if (currentIndex === null || !hasMultiple) return;
+    onNavigate((currentIndex + 1) % items.length);
+  };
+
   useEffect(() => {
-    if (!doc) return;
+    if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft' && hasMultiple) goPrev();
+      if (e.key === 'ArrowRight' && hasMultiple) goNext();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [doc, onClose]);
+  });
 
   return (
     <AnimatePresence>
-      {doc && (
+      {doc && currentIndex !== null && (
         <motion.div
           key="doc-modal-backdrop"
           initial={{ opacity: 0 }}
@@ -60,18 +90,45 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ doc, onClose }) =>
             {/* Header */}
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-white/10 md:px-6">
               <div className="min-w-0 flex-1">
-                <h3
-                  id="doc-modal-title"
-                  className="truncate text-lg font-bold tracking-tight text-slate-900 dark:text-white"
-                >
-                  {doc.title}
-                </h3>
+                <div className="flex items-center gap-2.5">
+                  <h3
+                    id="doc-modal-title"
+                    className="truncate text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+                  >
+                    {doc.title}
+                  </h3>
+                  {hasMultiple && (
+                    <span className="shrink-0 font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                      {currentIndex + 1} / {items.length}
+                    </span>
+                  )}
+                </div>
                 <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                   {doc.issuer} · {doc.date}
                   {doc.credentialId ? ` · ID: ${doc.credentialId}` : ''}
                 </p>
               </div>
               <div className="flex items-center gap-2">
+                {hasMultiple && (
+                  <div className="mr-1 flex items-center gap-1 border-r border-slate-200 pr-2 dark:border-white/10">
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      aria-label="Previous document"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-sky-500 hover:text-sky-600 dark:border-white/10 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      aria-label="Next document"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-sky-500 hover:text-sky-600 dark:border-white/10 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
                 <a
                   href={doc.src}
                   target="_blank"
@@ -102,28 +159,39 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ doc, onClose }) =>
 
             {/* Body */}
             <div className="relative flex min-h-[55vh] flex-1 items-center justify-center overflow-auto bg-slate-100 p-3 dark:bg-[#050508] md:p-5">
-              {doc.type === 'image' ? (
-                <img
-                  src={doc.src}
-                  alt={doc.title}
-                  className="max-h-[72vh] w-auto max-w-full rounded-lg object-contain shadow-sm"
-                />
-              ) : (
-                <div className="flex h-[70vh] w-full flex-col">
-                  <iframe
-                    src={`${doc.src}#view=FitH`}
-                    title={doc.title}
-                    className="h-full w-full flex-1 rounded-lg border border-slate-200 bg-white dark:border-white/10"
-                  />
-                  <div className="mt-2.5 flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="inline-flex items-center gap-1.5">
-                      <FileText className="h-3.5 w-3.5" />
-                      If the embedded PDF preview is blocked by your browser, use Open or Download above.
-                    </span>
-                    <span className="font-mono uppercase">{doc.type}</span>
-                  </div>
-                </div>
-              )}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={doc.src}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -10 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex h-full w-full flex-col items-center justify-center"
+                >
+                  {doc.type === 'image' ? (
+                    <img
+                      src={doc.src}
+                      alt={doc.title}
+                      className="max-h-[72vh] w-auto max-w-full rounded-lg object-contain shadow-sm"
+                    />
+                  ) : (
+                    <div className="flex h-[70vh] w-full flex-col">
+                      <iframe
+                        src={`${doc.src}#view=FitH`}
+                        title={doc.title}
+                        className="h-full w-full flex-1 rounded-lg border border-slate-200 bg-white dark:border-white/10"
+                      />
+                      <div className="mt-2.5 flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="inline-flex items-center gap-1.5">
+                          <FileText className="h-3.5 w-3.5" />
+                          If the embedded PDF preview is blocked by your browser, use Open or Download above.
+                        </span>
+                        <span className="font-mono uppercase">{doc.type}</span>
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </motion.div>
         </motion.div>

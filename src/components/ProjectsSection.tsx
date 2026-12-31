@@ -1,11 +1,21 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Award, Github } from 'lucide-react';
+import { ArrowUpRight, Award, Github, Maximize2 } from 'lucide-react';
 import { AWARDS, PROJECTS } from '../data/portfolio';
 
-export const ProjectsSection: React.FC = () => {
-  const featured = PROJECTS.filter((p) => p.featured);
-  const additional = PROJECTS.filter((p) => !p.featured);
+interface ProjectsSectionProps {
+  onOpenProject: (projectIndex: number) => void;
+}
+
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
+  onOpenProject,
+}) => {
+  const featured = PROJECTS.map((p, idx) => ({ p, idx })).filter(
+    ({ p }) => p.featured
+  );
+  const additional = PROJECTS.map((p, idx) => ({ p, idx })).filter(
+    ({ p }) => !p.featured
+  );
 
   return (
     <section
@@ -27,6 +37,9 @@ export const ProjectsSection: React.FC = () => {
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">
               Case studies with problem, solution, and impact
             </h2>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              Select any project to inspect its architecture flow, role, and full engineering highlights.
+            </p>
           </div>
           <a
             href="https://github.com/arjunpv1312"
@@ -42,13 +55,13 @@ export const ProjectsSection: React.FC = () => {
 
         {/* Featured AI/ML Projects */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {featured.map((project, idx) => (
+          {featured.map(({ p: project, idx }, order) => (
             <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              transition={{ duration: 0.45, delay: order * 0.08 }}
               className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-sky-500/60 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/50"
             >
               <div className="flex items-start justify-between gap-2">
@@ -106,16 +119,24 @@ export const ProjectsSection: React.FC = () => {
                 {project.stack}
               </p>
 
-              {(project.liveUrl || project.repoUrl) && (
-                <div className="mt-4 flex flex-wrap gap-3 border-t border-slate-100 pt-4 dark:border-white/10">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => onOpenProject(idx)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-700 dark:border-white/15 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-400"
+                >
+                  <Maximize2 className="h-3 w-3" />
+                  <span>Case Study</span>
+                </button>
+                <div className="flex items-center gap-3">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 transition hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 transition hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
                     >
-                      <span>Live App</span>
+                      <span>Live</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}
@@ -124,24 +145,24 @@ export const ProjectsSection: React.FC = () => {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                     >
                       <Github className="h-3.5 w-3.5" />
-                      <span>Source</span>
+                      <span>Code</span>
                     </a>
                   )}
                 </div>
-              )}
+              </div>
             </motion.article>
           ))}
         </div>
 
         {/* Additional Builds */}
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {additional.map((project) => (
+          {additional.map(({ p: project, idx }) => (
             <article
               key={project.id}
-              className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-5 dark:border-white/10 dark:bg-[#080B12]"
+              className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-5 transition hover:border-slate-300 dark:border-white/10 dark:bg-[#080B12] dark:hover:border-white/20"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -169,8 +190,16 @@ export const ProjectsSection: React.FC = () => {
               <p className="mt-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 {project.stack}
               </p>
-              {(project.liveUrl || project.repoUrl) && (
-                <div className="mt-3 flex gap-4 pt-2">
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-slate-200/70 pt-3 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => onOpenProject(idx)}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 transition hover:text-sky-700 dark:text-slate-200 dark:hover:text-sky-400"
+                >
+                  <Maximize2 className="h-3 w-3" />
+                  <span>Details</span>
+                </button>
+                <div className="flex gap-3">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
@@ -178,7 +207,7 @@ export const ProjectsSection: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-400"
                     >
-                      <span>Live Demo</span>
+                      <span>Live</span>
                       <ArrowUpRight className="h-3 w-3" />
                     </a>
                   )}
@@ -194,7 +223,7 @@ export const ProjectsSection: React.FC = () => {
                     </a>
                   )}
                 </div>
-              )}
+              </div>
             </article>
           ))}
         </div>
