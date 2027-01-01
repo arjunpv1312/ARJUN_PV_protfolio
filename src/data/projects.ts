@@ -125,25 +125,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'legalbridge',
-    title: 'LegalBridge (न्याय सेतु)',
-    subtitle: 'AI Legal Literacy Assistant · PromptWars #5',
-    year: '2026',
-    category: 'impact',
-    stack: 'HTML5 · CSS3 · JavaScript · Indian Contract Law Context',
-    problem:
-      'Dense English legalese in rental agreements, PG terms, gig contracts, IT training bonds, and instant loan apps leaves everyday Indian citizens unable to spot unfair clauses.',
-    solution:
-      'Built a PromptWars Challenge 5 submission focused on breaking down predatory clauses (such as unilateral deposit forfeitures or non-competes void under Section 27 of the Indian Contract Act) into plain language.',
-    impact:
-      'Designed around closing India’s legal literacy gap with accessible explanations before users sign binding contracts.',
-    repoUrl: 'https://github.com/arjunpv1312/legal-assistant-antigravity',
-    metrics: [
-      { label: 'Challenge', value: 'PW #5' },
-      { label: 'Focus', value: 'Access' },
-    ],
-  },
-  {
     id: 'webhook-mcp-server',
     title: 'Webhook Practice MCP Server',
     subtitle: 'TypeScript Model Context Protocol (MCP) Server',
@@ -160,6 +141,25 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'MCP Tools', value: '8' },
       { label: 'Transport', value: 'stdio' },
+    ],
+  },
+  {
+    id: 'legalbridge',
+    title: 'LegalBridge (न्याय सेतु)',
+    subtitle: 'AI Legal Literacy Assistant · PromptWars #5',
+    year: '2026',
+    category: 'impact',
+    stack: 'HTML5 · CSS3 · JavaScript · Indian Contract Law Context',
+    problem:
+      'Dense English legalese in rental agreements, PG terms, gig contracts, IT training bonds, and instant loan apps leaves everyday Indian citizens unable to spot unfair clauses.',
+    solution:
+      'Built a PromptWars Challenge 5 submission focused on breaking down predatory clauses (such as unilateral deposit forfeitures or non-competes void under Section 27 of the Indian Contract Act) into plain language.',
+    impact:
+      'Designed around closing India’s legal literacy gap with accessible explanations before users sign binding contracts.',
+    repoUrl: 'https://github.com/arjunpv1312/legal-assistant-antigravity',
+    metrics: [
+      { label: 'Challenge', value: 'PW #5' },
+      { label: 'Focus', value: 'Access' },
     ],
   },
   {

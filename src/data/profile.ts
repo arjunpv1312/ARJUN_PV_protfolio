@@ -277,6 +277,30 @@ export const EXPERIENCES: ExperienceItem[] = [
       },
     ],
   },
+  {
+    id: 'aws-sbcl-programme',
+    role: 'AWS SBCL 6-Week Programme (Completed)',
+    organization: 'AWS · JCT College (Guided by Reya Bhatt)',
+    period: '2026 · 6-Week Programme',
+    mode: 'Campus Community Programme',
+    summary:
+      'Completed the 6-week AWS SBCL campus programme focused on cloud and AI awareness and peer learning at JCT College of Engineering and Technology.',
+    highlights: [
+      'Earned official Completion Certificate for the AWS SBCL 6-Week Programme under the guidance of Reya Bhatt.',
+      'Contributed to campus cloud and AI awareness initiatives (listed accurately as programme completion, not an employment role).',
+    ],
+    stack: 'AWS Cloud Concepts · AI Awareness · Peer Community',
+    proofs: [
+      {
+        label: 'Completion Certificate',
+        title: 'AWS SBCL 6-Week Programme Completion',
+        issuer: 'AWS · JCT College',
+        date: '2026',
+        type: 'pdf',
+        src: '/assets/aistudio/Arjun_PV_AWS_SBCL_d83a2a0d.pdf',
+      },
+    ],
+  },
 ];
 
 
@@ -327,12 +351,12 @@ export const PROFICIENCY_SKILLS: ProficiencySkill[] = [
 
 export const TIMELINE_EVENTS: TimelineEvent[] = [
   {
-    id: 'tl-grad',
-    date: '2028 (Expected)',
-    title: 'B.Tech Graduation — AI & Data Science',
-    subtitle: 'JCT College of Engineering and Technology, Coimbatore',
+    id: 'tl-btech',
+    date: '2024 – 2028 (Expected)',
+    title: 'B.Tech in Artificial Intelligence & Data Science',
+    subtitle: 'JCT College of Engineering and Technology, Coimbatore · CGPA 8.01/10',
     kind: 'education',
-    detail: 'Maintaining 8.01 / 10 CGPA while building applied ML, NLP, and Generative AI projects.',
+    detail: 'Pursuing undergraduate engineering specializing in machine learning, algorithms, NLP, and Generative AI projects.',
   },
   {
     id: 'tl-advfiction',
@@ -359,6 +383,15 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     kind: 'milestone',
     detail: 'Placed inside the Top 400 leaderboard for Challenge 3 building functional Generative AI apps.',
     proofId: 'promptwars-top400',
+  },
+  {
+    id: 'tl-aws-sbcl',
+    date: '2026',
+    title: 'AWS SBCL 6-Week Programme Completed',
+    subtitle: 'AWS · JCT College (Guided by Reya Bhatt)',
+    kind: 'milestone',
+    detail: 'Completed the 6-week campus cloud and AI awareness programme with verified completion certificate.',
+    proofId: 'aws-sbcl-6wk',
   },
   {
     id: 'tl-inamigos-writing',
@@ -430,14 +463,6 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     kind: 'milestone',
     detail: 'Participated nationwide in AI problem-solving at the India AI Impact Summit 2026.',
     proofId: 'india-ai-buildathon',
-  },
-  {
-    id: 'tl-btech-start',
-    date: '2024',
-    title: 'Started B.Tech in AI & Data Science',
-    subtitle: 'JCT College of Engineering and Technology',
-    kind: 'education',
-    detail: 'Began undergraduate engineering degree specializing in machine learning, algorithms, and data science.',
   },
   {
     id: 'tl-hse',
