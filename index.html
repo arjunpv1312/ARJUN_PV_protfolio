@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="aurora">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#050508" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#060814" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="canonical" href="https://ais-pre-6kqe5pug7jdsujswdmpfn5-893539578143.asia-southeast1.run.app/" />
   <title>Arjun PV | AI &amp; Data Science Student, ML/GenAI Projects</title>
@@ -53,22 +52,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
+      var THEME_COLORS = {
+        aurora: '#060814',
+        emerald: '#050d0b',
+        solar: '#0e0c0a',
+        daylight: '#f5f7fc'
+      };
       try {
-        var saved = localStorage.getItem('color-theme');
-        if (saved === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else if (saved === 'dark') {
-          document.documentElement.classList.add('dark');
+        var saved = localStorage.getItem('portfolio-theme');
+        var legacy = localStorage.getItem('color-theme');
+        var theme = 'aurora';
+        if (saved && THEME_COLORS[saved]) {
+          theme = saved;
+        } else if (legacy === 'light') {
+          theme = 'daylight';
+        } else if (legacy === 'dark') {
+          theme = 'aurora';
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'daylight';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'daylight') {
           document.documentElement.classList.remove('dark');
         } else {
           document.documentElement.classList.add('dark');
         }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
       } catch (e) {}
     })();
   </script>
 </head>
-<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#050508] dark:text-[#F1F5F9] antialiased selection:bg-[#0EA5E9]/25 selection:text-inherit">
+<body class="theme-canvas text-[#0F172A] dark:text-[#F1F5F9] antialiased">
   <!-- Semantic prerendered fallback visible to crawlers and browsers without JavaScript; replaced on React mount -->
   <div id="root">
     <div style="max-width: 960px; margin: 0 auto; padding: 32px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6;">

@@ -7,23 +7,136 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-accent: #0284c7;
-  --color-accent-dark: #0ea5e9;
+  --color-accent: #1d4ed8;
+  --color-accent-dark: #38bdf8;
   --color-ink: #0f172a;
-  --color-canvas-light: #f8fafc;
-  --color-canvas-dark: #050508;
-  --color-surface-dark: #0c1018;
+  --color-canvas-light: #f5f7fc;
+  --color-canvas-dark: #060814;
+  --color-surface-dark: #0d1226;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Switchable Vibrant Themes (WCAG AA-verified semantic palettes)             */
+/* -------------------------------------------------------------------------- */
+
+:root,
+html[data-theme="aurora"] {
+  --theme-canvas: #060814;
+  --theme-elevated: #0a0f21;
+  --theme-surface: #0f162e;
+  --theme-surface-deep: #0b1124;
+  --theme-header-scrolled: rgba(6, 8, 20, 0.88);
+  --theme-border: rgba(148, 163, 255, 0.14);
+  --theme-ambient-a: rgba(56, 189, 248, 0.16);
+  --theme-ambient-b: rgba(167, 139, 250, 0.15);
+  --theme-ambient-c: rgba(14, 165, 233, 0.08);
+  --theme-dot: rgba(148, 163, 255, 0.16);
+  --theme-focus: #38bdf8;
+  --theme-selection: rgba(56, 189, 248, 0.28);
+  --theme-skip-bg: #38bdf8;
+  --theme-skip-ink: #060814;
+
+  /* Native Tailwind v4 accent re-mapping (zero !important) */
+  --color-sky-50: rgba(56, 189, 248, 0.1);
+  --color-sky-300: #bae6fd;
+  --color-sky-400: #7dd3fc;
+  --color-sky-500: #38bdf8;
+  --color-sky-600: #0ea5e9;
+  --color-sky-700: #0284c7;
+  --color-sky-800: #075985;
+}
+
+html[data-theme="emerald"] {
+  --theme-canvas: #050d0b;
+  --theme-elevated: #081512;
+  --theme-surface: #0d1f1b;
+  --theme-surface-deep: #091714;
+  --theme-header-scrolled: rgba(5, 13, 11, 0.88);
+  --theme-border: rgba(52, 211, 153, 0.15);
+  --theme-ambient-a: rgba(52, 211, 153, 0.15);
+  --theme-ambient-b: rgba(45, 212, 191, 0.13);
+  --theme-ambient-c: rgba(16, 185, 129, 0.07);
+  --theme-dot: rgba(94, 234, 212, 0.15);
+  --theme-focus: #34d399;
+  --theme-selection: rgba(52, 211, 153, 0.26);
+  --theme-skip-bg: #34d399;
+  --theme-skip-ink: #050d0b;
+
+  --color-sky-50: rgba(52, 211, 153, 0.1);
+  --color-sky-300: #a7f3d0;
+  --color-sky-400: #6ee7b7;
+  --color-sky-500: #34d399;
+  --color-sky-600: #10b981;
+  --color-sky-700: #059669;
+  --color-sky-800: #065f46;
+}
+
+html[data-theme="solar"] {
+  --theme-canvas: #0e0c0a;
+  --theme-elevated: #15120e;
+  --theme-surface: #1e1914;
+  --theme-surface-deep: #17130f;
+  --theme-header-scrolled: rgba(14, 12, 10, 0.89);
+  --theme-border: rgba(251, 191, 36, 0.16);
+  --theme-ambient-a: rgba(251, 191, 36, 0.14);
+  --theme-ambient-b: rgba(45, 212, 191, 0.09);
+  --theme-ambient-c: rgba(245, 158, 11, 0.07);
+  --theme-dot: rgba(253, 224, 71, 0.13);
+  --theme-focus: #fbbf24;
+  --theme-selection: rgba(251, 191, 36, 0.28);
+  --theme-skip-bg: #fbbf24;
+  --theme-skip-ink: #0e0c0a;
+
+  --color-sky-50: rgba(251, 191, 36, 0.1);
+  --color-sky-300: #fde68a;
+  --color-sky-400: #fcd34d;
+  --color-sky-500: #fbbf24;
+  --color-sky-600: #f59e0b;
+  --color-sky-700: #d97706;
+  --color-sky-800: #92400e;
+}
+
+html[data-theme="daylight"] {
+  --theme-canvas: #f5f7fc;
+  --theme-elevated: #edf1f9;
+  --theme-surface: #ffffff;
+  --theme-surface-deep: #f1f5fd;
+  --theme-header-scrolled: rgba(245, 247, 252, 0.9);
+  --theme-border: rgba(15, 23, 42, 0.11);
+  --theme-ambient-a: rgba(37, 99, 235, 0.1);
+  --theme-ambient-b: rgba(194, 65, 12, 0.07);
+  --theme-ambient-c: rgba(56, 189, 248, 0.09);
+  --theme-dot: rgba(30, 58, 138, 0.12);
+  --theme-focus: #1d4ed8;
+  --theme-selection: rgba(29, 78, 216, 0.2);
+  --theme-skip-bg: #1d4ed8;
+  --theme-skip-ink: #ffffff;
+
+  --color-sky-50: #eff6ff;
+  --color-sky-300: #93c5fd;
+  --color-sky-400: #60a5fa;
+  --color-sky-500: #2563eb;
+  --color-sky-600: #1d4ed8;
+  --color-sky-700: #1d4ed8;
+  --color-sky-800: #1e40af;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: var(--theme-canvas);
   }
 
   body {
     overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    background-color: var(--theme-canvas);
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  ::selection {
+    background-color: var(--theme-selection);
+    color: inherit;
   }
 
   h1, h2, h3, h4 {
@@ -31,16 +144,59 @@
     text-wrap: balance;
   }
 
-  /* Clear visible keyboard focus indicator across light and dark modes */
+  /* Clear visible keyboard focus indicator across all themes */
   :focus-visible {
-    outline: 2px solid #0284c7;
+    outline: 2px solid var(--theme-focus);
     outline-offset: 2px;
     border-radius: 4px;
   }
+}
 
-  .dark :focus-visible {
-    outline-color: #38bdf8;
-  }
+/* Fixed GPU-composited ambient lighting wash driven by active theme tokens */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(62% 48% at 14% 0%, var(--theme-ambient-a) 0%, transparent 72%),
+    radial-gradient(50% 42% at 88% 8%, var(--theme-ambient-b) 0%, transparent 70%),
+    radial-gradient(45% 40% at 52% 96%, var(--theme-ambient-c) 0%, transparent 72%);
+  transition: opacity 0.3s ease;
+}
+
+/* Theme-aware canvas and surface harmonization for existing section utilities */
+.theme-canvas {
+  background-color: var(--theme-canvas);
+}
+
+.theme-header-scrolled {
+  background-color: var(--theme-header-scrolled);
+  border-bottom-color: var(--theme-border);
+}
+
+.dark[data-theme] .dark\:bg-\[\#050508\] {
+  background-color: var(--theme-canvas);
+}
+
+.dark[data-theme] .dark\:bg-\[\#080B12\] {
+  background-color: var(--theme-elevated);
+}
+
+.dark[data-theme] .dark\:bg-\[\#0C1018\] {
+  background-color: var(--theme-surface);
+}
+
+.dark[data-theme] .dark\:bg-\[\#0C1018\]\/90 {
+  background-color: color-mix(in srgb, var(--theme-surface) 88%, transparent);
+}
+
+.dark[data-theme] .dark\:bg-\[\#0A0F19\] {
+  background-color: var(--theme-surface-deep);
+}
+
+html[data-theme="daylight"] .bg-\[\#F8FAFC\] {
+  background-color: var(--theme-canvas);
 }
 
 .tabular-nums {
@@ -55,18 +211,13 @@
   z-index: 200;
   transform: translateY(-160%);
   border-radius: 0.5rem;
-  background: #0f172a;
-  color: #ffffff;
+  background: var(--theme-skip-bg);
+  color: var(--theme-skip-ink);
   padding: 0.6rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.16s ease;
-}
-
-.dark .skip-link {
-  background: #38bdf8;
-  color: #050508;
 }
 
 .skip-link:focus {
@@ -75,12 +226,8 @@
 
 /* Subtle atmospheric dot matrix for hero canvas */
 .hero-dot-grid {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(var(--theme-dot) 1px, transparent 1px);
   background-size: 28px 28px;
-}
-
-.dark .hero-dot-grid {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
 }
 
 /* Calm editorial marquee ribbon */

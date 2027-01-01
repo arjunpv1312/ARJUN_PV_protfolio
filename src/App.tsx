@@ -15,14 +15,16 @@ import { DocumentModal, type ActiveDocument } from './components/DocumentModal';
 import { ProjectModal } from './components/ProjectModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PROJECTS } from './data/portfolio';
+import {
+  applyThemeToDocument,
+  getInitialThemeId,
+  type ThemeId,
+} from './data/themes';
 
 const VALID_PATHS = new Set(['/', '/index.html']);
 
 export default function App() {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof document === 'undefined') return true;
-    return document.documentElement.classList.contains('dark');
-  });
+  const [activeTheme, setActiveTheme] = useState<ThemeId>(getInitialThemeId);
 
   const [isNotFound] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -46,23 +48,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      try {
-        localStorage.setItem('color-theme', 'dark');
-      } catch {
-        // ignore storage errors
-      }
-    } else {
-      root.classList.remove('dark');
-      try {
-        localStorage.setItem('color-theme', 'light');
-      } catch {
-        // ignore storage errors
-      }
-    }
-  }, [isDark]);
+    applyThemeToDocument(activeTheme);
+  }, [activeTheme]);
 
   // Handle unknown hash fragments gracefully without console errors or broken scroll
   useEffect(() => {
@@ -145,12 +132,14 @@ export default function App() {
   return (
     <ErrorBoundary variant="page">
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#050508] dark:text-[#F1F5F9]">
+        <div className="theme-canvas relative min-h-screen text-[#0F172A] dark:text-[#F1F5F9]">
+          <div className="ambient-backdrop" aria-hidden="true" />
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>
-          <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
-          <main id="main-content" tabIndex={-1} className="outline-none">
+          <div className="relative z-10">
+            <Header activeTheme={activeTheme} onSelectTheme={setActiveTheme} />
+            <main id="main-content" tabIndex={-1} className="outline-none">
             <Hero />
             <ErrorBoundary label="Featured certificates">
               <FeaturedCarousel onOpenCollection={openDocumentCollection} />
@@ -191,6 +180,7 @@ export default function App() {
               onClose={() => setProjectIndex(null)}
             />
           </ErrorBoundary>
+          </div>
         </div>
       </MotionConfig>
     </ErrorBoundary>

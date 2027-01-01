@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { FileText, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import type { ThemeId } from '../data/themes';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface HeaderProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
+  activeTheme: ThemeId;
+  onSelectTheme: (themeId: ThemeId) => void;
 }
 
 const NAV_LINKS = [
@@ -15,7 +17,7 @@ const NAV_LINKS = [
   { href: '#contact', id: 'contact', label: 'Contact' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({ isDark, onToggleTheme }) => {
+export const Header: React.FC<HeaderProps> = ({ activeTheme, onSelectTheme }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -91,10 +93,10 @@ export const Header: React.FC<HeaderProps> = ({ isDark, onToggleTheme }) => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-slate-200/80 bg-[#F8FAFC]/92 backdrop-blur-md dark:border-white/10 dark:bg-[#050508]/92'
-          : 'border-b border-transparent bg-transparent'
+          ? 'theme-header-scrolled backdrop-blur-md'
+          : 'border-transparent bg-transparent'
       }`}
     >
       {/* Scroll progress bar updated solely via transform: scaleX(...) in the single rAF loop */}
@@ -138,16 +140,9 @@ export const Header: React.FC<HeaderProps> = ({ isDark, onToggleTheme }) => {
           })}
         </nav>
 
-        {/* Zone 3: Theme & Resume CTA */}
-        <div className="hidden items-center gap-3 md:flex">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-slate-300 hover:text-slate-950 dark:border-white/10 dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+        {/* Zone 3: Theme Switcher & Resume CTA */}
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeSwitcher activeTheme={activeTheme} onSelectTheme={onSelectTheme} />
           <a
             href={PROFILE.resumePage}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
@@ -159,14 +154,11 @@ export const Header: React.FC<HeaderProps> = ({ isDark, onToggleTheme }) => {
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 dark:border-white/10 dark:text-slate-200"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+          <ThemeSwitcher
+            activeTheme={activeTheme}
+            onSelectTheme={onSelectTheme}
+            compact
+          />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
