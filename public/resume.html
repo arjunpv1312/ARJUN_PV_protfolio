@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arjun PV — AI / Machine Learning Engineer Resume</title>
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>Arjun PV — AI &amp; Data Science Student Resume</title>
+  <meta name="description" content="Printable A4 resume of Arjun PV, B.Tech AI & Data Science student building applied ML, NLP, and Generative AI projects. Contact via email or LinkedIn." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -49,6 +52,10 @@
       align-items: center;
       gap: 6px;
     }
+    .toolbar a:focus-visible, .toolbar button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     .btn-ghost {
       color: var(--muted);
       border: 1px solid var(--rule);
@@ -61,12 +68,6 @@
       border: 1px solid #0f172a;
     }
     .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      border: 1px solid var(--accent);
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .sheet {
       max-width: 210mm;
       min-height: 297mm;
@@ -74,13 +75,13 @@
       background: var(--paper);
       border: 1px solid var(--rule);
       border-radius: 4px;
-      padding: 14mm 15mm;
+      padding: 13mm 15mm;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
     header {
       border-bottom: 2px solid var(--ink);
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -108,7 +109,7 @@
     }
     .contact a { color: var(--ink); text-decoration: none; }
     .contact a:hover { color: var(--accent); }
-    section { margin-bottom: 15px; }
+    section { margin-bottom: 14px; }
     h2 {
       font-family: "JetBrains Mono", monospace;
       font-size: 10.5px;
@@ -126,6 +127,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .item { margin-bottom: 10px; }
     .item:last-child { margin-bottom: 0; }
@@ -160,24 +162,21 @@
 <body>
   <div class="toolbar">
     <a href="/" class="btn-ghost">&larr; Back to Portfolio</a>
-    <div class="actions">
-      <a href="/assets/aistudio/arjun_cv_605f33d8.pdf" download="Arjun_PV_AI_Resume.pdf" class="btn-accent">Download Original PDF</a>
-      <button type="button" onclick="window.print()" class="btn-primary">Print / Save as PDF</button>
-    </div>
+    <button type="button" onclick="window.print()" class="btn-primary">Print / Save as PDF</button>
   </div>
 
   <main class="sheet">
     <header>
       <div>
         <h1>ARJUN PV</h1>
-        <p class="role">AI / Machine Learning Engineer Intern</p>
+        <p class="role">AI &amp; Data Science Student</p>
       </div>
       <div class="contact">
-        <div>Palakkad, Kerala, India · +91 9946269473</div>
+        <div>Palakkad, Kerala, India</div>
         <div><a href="mailto:pvarjun527@gmail.com">pvarjun527@gmail.com</a></div>
         <div>
-          <a href="https://www.linkedin.com/in/arjun-pv1312" target="_blank" rel="noopener">linkedin.com/in/arjun-pv1312</a> ·
-          <a href="https://github.com/arjunpv1312" target="_blank" rel="noopener">github.com/arjunpv1312</a>
+          <a href="https://www.linkedin.com/in/arjun-pv1312" target="_blank" rel="noopener noreferrer">linkedin.com/in/arjun-pv1312</a> ·
+          <a href="https://github.com/arjunpv1312" target="_blank" rel="noopener noreferrer">github.com/arjunpv1312</a>
         </div>
       </div>
     </header>
@@ -185,7 +184,7 @@
     <section>
       <h2>Summary</h2>
       <p class="summary">
-        Artificial Intelligence and Data Science undergraduate building machine learning, NLP, and Generative AI applications in Python with Flask, FastAPI, REST APIs, Celery/Redis, and the Gemini API (LLM) on Google Cloud Run. Ranked <strong>#57 nationally</strong> (top 1% of 5,000+) in the Career Readiness Challenge 2026 and won <strong>Most Deployable Project</strong> at Tech for Good 2026 over 23 teams.
+        B.Tech Artificial Intelligence &amp; Data Science student building applied ML, NLP, and Generative AI projects with Python, TypeScript, Flask, FastAPI, Celery/Redis, and the Gemini API. Ranked <strong>#57 nationally, top 1% of 5,000+ participants</strong>, Career Readiness Challenge 2026, and won <strong>Most Deployable Project</strong> at Tech for Good 2026 (23 teams).
       </p>
     </section>
 
@@ -209,23 +208,33 @@
       <h2>Technical Skills</h2>
       <div class="skills-grid">
         <div><strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, HTML5/CSS3</div>
-        <div><strong>AI &amp; ML:</strong> Scikit-learn, TF-IDF, NLTK, VADER, TextBlob, Feature Engineering, Stratified k-Fold CV, ROC-AUC, Model Evaluation</div>
-        <div><strong>Generative AI:</strong> Gemini API, Prompt Engineering, Few-Shot Prompting, LLM Fallback Design, Retry &amp; Rate-Limit Handling, Google AI Studio</div>
-        <div><strong>Engineering &amp; Cloud:</strong> Flask, FastAPI, Express, REST API Design, React 19, Node.js, Celery, Redis, WebSockets, PostgreSQL 16, Docker, Docker Compose, Google Cloud Run, Render, Git/GitHub</div>
+        <div><strong>AI &amp; ML:</strong> Scikit-learn, Pandas, TF-IDF, NLTK, VADER, Plotly, FPDF2, Stratified k-Fold CV, ROC-AUC</div>
+        <div><strong>Generative AI:</strong> Gemini API, Prompt Engineering, Few-Shot Prompting, LLM Fallback Design, Rate-Limit Handling, Google AI Studio</div>
+        <div><strong>Web, Data &amp; Cloud:</strong> Flask, FastAPI, Express, React 19, Next.js, Node.js, Celery, Redis, PostgreSQL, Supabase, Docker, Google Cloud Run, Render, Netlify, Git/GitHub</div>
       </div>
     </section>
 
     <section>
-      <h2>Experience &amp; Leadership</h2>
+      <h2>Experience &amp; Campus Leadership</h2>
+      <div class="item">
+        <div class="row">
+          <span class="title">AI Automation Developer Intern — Advfiction Private Limited</span>
+          <span class="date">Nov 2026 – Present · Remote</span>
+        </div>
+        <ul>
+          <li>Building a member management and WhatsApp birthday automation system in a team of three.</li>
+          <li>Built the admin dashboard frontend in HTML, CSS, and JavaScript, connected to FastAPI backend and deployed a demo (Netlify + Render).</li>
+        </ul>
+      </div>
+
       <div class="item">
         <div class="row">
           <span class="title">AI &amp; Data Science Intern — Horizon TechX</span>
           <span class="date">May 27 – Jun 28, 2026 · Remote</span>
         </div>
         <ul>
-          <li>Built <strong>Lumiq</strong>, a Flask + Scikit-learn platform automating EDA, sentiment classification, and PDF/Excel reporting for uploaded CSV datasets; deployed to Render in a multi-stage Docker image with UptimeRobot monitoring.</li>
-          <li>Benchmarked four TF-IDF classifiers (Complement NB, Logistic Regression, SGD, Linear SVM) under stratified 3-fold CV; best model reached <strong>94.2% F1</strong> and <strong>0.964 ROC-AUC</strong> on an 80/20 stratified split, served via <code>/predict</code>.</li>
-          <li>Engineered an async Celery + Redis job pipeline on PostgreSQL 16 with Alembic migrations, Flask-SocketIO live progress streaming, CSRF protection, and per-endpoint rate limiting.</li>
+          <li>Built <strong>Lumiq</strong> (Flask, Pandas, Scikit-learn, NLTK/VADER, Plotly, FPDF2) for automated CSV EDA, sentiment classification, and PDF/Excel report exports; deployed with Docker on Render.</li>
+          <li>Benchmarked four TF-IDF classifiers under stratified 3-fold CV; best model reached <strong>94.2% weighted F1</strong> and <strong>0.964 ROC-AUC</strong> on an 80/20 split, with async Celery + Redis workers.</li>
         </ul>
       </div>
 
@@ -235,19 +244,19 @@
           <span class="date">May 20 – Jun 3, 2026 · Remote</span>
         </div>
         <ul>
-          <li>Built and deployed <strong>AI Interview Coach</strong> (React 19 / TypeScript + Express + Gemini API) on Google Cloud Run in a two-week sprint with real-time scored feedback across 11 company question banks.</li>
-          <li>Implemented a 5-model Gemini fallback chain with API-key rotation on HTTP 429 responses so interview sessions finish without quota failures.</li>
+          <li>Built and deployed <strong>AI Interview Coach</strong> (React 19, TypeScript, Express, Gemini API) on Google Cloud Run with scored feedback across 11 company question banks.</li>
+          <li>Added a 5-model Gemini fallback chain with API-key rotation on HTTP 429 rate-limit responses.</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="row">
-          <span class="title">Campus Mantri — GeeksforGeeks &nbsp;|&nbsp; Google Gemini Student Ambassador</span>
-          <span class="date">May / Jun 2026 – Present</span>
+          <span class="title">Google Student Ambassador (Sem 1 Completed) &nbsp;|&nbsp; GeeksforGeeks Campus Mantri (Completed)</span>
+          <span class="date">2026</span>
         </div>
         <ul>
-          <li>Official campus representative for GeeksforGeeks (6-month tenure) and invite-only Google Gemini Student Ambassador at JCT College, leading technical events and AI workshops.</li>
-          <li>Also appointed Internshala Student Partner (ISP 58), NayePankh Campus Ambassador Intern, and InAmigos Content Writer Intern (signed Jun 30, 2026).</li>
+          <li>Completed Semester 1 of the Google Student Ambassador Program 2026 (certified Nov 4, 2026) and a 6-month GeeksforGeeks Campus Mantri tenure (Jan – Jun 2026, with LOR).</li>
+          <li>Also completed a two-week Content Writing Internship at InAmigos Foundation (Jun 27 – Jul 10, 2026).</li>
         </ul>
       </div>
     </section>
@@ -256,11 +265,31 @@
       <h2>Selected Projects</h2>
       <div class="item">
         <div class="row">
-          <span class="title">Lumiq — AI Data Analysis &amp; Sentiment Platform</span>
-          <span class="date">Flask · Scikit-learn · Celery · Redis · PostgreSQL · Docker</span>
+          <span class="title">AI Interview Coach — Gemini Mock Interview Platform</span>
+          <span class="date">React 19 · TypeScript · Express · Cloud Run</span>
         </div>
         <ul>
-          <li>Async CSV analysis pipeline achieving 94.2% weighted F1 and 0.964 ROC-AUC via a live <code>/predict</code> inference endpoint with automated PDF/Excel exports.</li>
+          <li>Role-specific mock interviews across 11 question banks with a 5-model Gemini fallback chain and HTTP 429 key rotation.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <span class="title">AI Resume Analyzer Pro — Resume &amp; ATS Scoring App</span>
+          <span class="date">React 19 · TypeScript · Express · Tesseract OCR · BM25</span>
+        </div>
+        <ul>
+          <li>14 REST endpoints parsing PDF, DOCX, TXT, and scanned resumes (OCR fallback), BM25 keyword matching, and zero server-side retention.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <span class="title">Lumiq — EDA &amp; Sentiment Analysis Dashboard</span>
+          <span class="date">Flask · Pandas · Scikit-learn · Plotly · FPDF2 · Render</span>
+        </div>
+        <ul>
+          <li>Async CSV pipeline achieving 94.2% weighted F1 and 0.964 ROC-AUC. GitHub: github.com/arjunpv1312/HorizonTechX_Lumiq</li>
         </ul>
       </div>
 
@@ -270,38 +299,38 @@
           <span class="date">Most Deployable Project · Tech for Good 2026 (23 teams)</span>
         </div>
         <ul>
-          <li>Team of 3. Built the Gemini prompt-chaining pipeline extracting turmeric variety and trader price from Tamil voice/text, classifying offers against AGMARKNET / data.gov.in with a 30-day backup price cache, wired to FastAPI <code>/verify-price</code> on Google Cloud Run.</li>
+          <li>Team of 3. Gemini prompt chain extracts Tamil voice/text trader offers and compares against AGMARKNET mandi rates with a 30-day cache via FastAPI.</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="row">
-          <span class="title">AI Resume Analyzer Pro — ATS Resume Analysis Platform</span>
-          <span class="date">React 19 · TypeScript · Express · Tesseract OCR</span>
+          <span class="title">TallySync Portal — Accounting Sync Dashboard</span>
+          <span class="date">Next.js · Supabase · PostgreSQL</span>
         </div>
         <ul>
-          <li>Engineered a privacy-first full-stack platform with 14 REST endpoints parsing PDF, DOCX, TXT, and XLSX uploads (OCR fallback) and deterministic ATS scoring rules with zero server-side retention.</li>
+          <li>Syncs TallyPrime accounting data into a web dashboard protected by PostgreSQL row-level security.</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Selected Certifications &amp; Honors</h2>
+      <h2>Verified Credentials &amp; Honors</h2>
       <ul class="certs">
-        <li>Career Readiness Challenge 2026 — Rank #57 (upDt)</li>
-        <li>India AI Impact Buildathon — 40K+ peers (HCL GUVI)</li>
-        <li>HCL GUVI AI Blogathon — Chennai 2026</li>
+        <li>Career Readiness Challenge 2026 — #57 nationally, top 1% of 5,000+ (upDt)</li>
+        <li>PromptWars Virtual Challenge 3 — Top 400 Leaderboard (Google / H2S)</li>
+        <li>Infotact Qwiktest GenAI Assessment — 50/60 (83.3%, Rank 96)</li>
+        <li>India AI Impact Buildathon — Participation (40,000+ participants, no rank claimed)</li>
+        <li>Claude Code 101 &amp; Intro to Agent Skills — Anthropic</li>
         <li>Google AI Studio App Deployment — HCL GUVI / Google</li>
         <li>Generative AI with Diffusion Models — AWS</li>
-        <li>AWS Certified Cloud Practitioner Practice Set — AWS</li>
+        <li>AWS CLF-C02 Official Practice Set — AWS</li>
         <li>Introduction to Generative AI and Agents — Microsoft</li>
-        <li>Get Started with Microsoft Data Analytics — Microsoft</li>
-        <li>Get Started Building with Power BI — Microsoft</li>
+        <li>Microsoft Data Analytics &amp; Power BI — Microsoft</li>
         <li>Explore Machine Learning using Python — Infosys Springboard</li>
-        <li>Claude Code: The Coding Assistant — Analytics Vidhya</li>
-        <li>Vibe Coding with Replit &amp; Windsurf — Analytics Vidhya</li>
-        <li>Yuva AI for All — NASSCOM / IndiaAI</li>
+        <li>Yuva AI for All — NASSCOM FutureSkills / IndiaAI</li>
         <li>Python Course &amp; Python Coder Badge — Kaggle</li>
+        <li>AWS SBCL 6-Week Programme Completion</li>
       </ul>
     </section>
   </main>

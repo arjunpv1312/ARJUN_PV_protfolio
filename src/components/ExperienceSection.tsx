@@ -28,7 +28,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             Experience &amp; Leadership
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">
-            Internships, appointments, and verified proof
+            Internships, campus roles &amp; completion proof
           </h2>
         </motion.div>
 

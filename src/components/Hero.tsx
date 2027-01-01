@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, ArrowRight, Download, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, FileText, Mail } from 'lucide-react';
 import { MARQUEE_ITEMS, PROFILE } from '../data/portfolio';
 
 export const Hero: React.FC = () => {
@@ -9,6 +9,7 @@ export const Hero: React.FC = () => {
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!heroRef.current || !spotlightRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = heroRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -26,6 +27,7 @@ export const Hero: React.FC = () => {
       <div className="hero-dot-grid pointer-events-none absolute inset-0 opacity-60 dark:opacity-50" />
       <div
         ref={spotlightRef}
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
       />
 
@@ -76,12 +78,11 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href={PROFILE.resumePdf}
-                download="Arjun_PV_AI_Resume.pdf"
+                href={PROFILE.resumePage}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-700 dark:border-white/15 dark:bg-[#0C1018] dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-400"
               >
-                <Download className="h-4 w-4" />
-                <span>Download Resume</span>
+                <FileText className="h-4 w-4" />
+                <span>View Resume (Print/PDF)</span>
               </a>
 
               <a
@@ -102,10 +103,14 @@ export const Hero: React.FC = () => {
             className="flex flex-col items-center lg:col-span-5 lg:items-end"
           >
             <div className="relative flex flex-col items-center rounded-2xl border border-slate-200 bg-white/90 p-7 shadow-sm dark:border-white/10 dark:bg-[#0C1018]/90 md:p-8">
-              <div className="relative h-56 w-56 overflow-hidden rounded-full border-2 border-sky-600/80 shadow-[0_14px_40px_rgba(2,132,199,0.16)] dark:border-sky-400/80 dark:shadow-[0_14px_44px_rgba(14,165,233,0.22)] sm:h-64 sm:w-64">
+              <div className="relative aspect-square w-56 overflow-hidden rounded-full border-2 border-sky-600/80 shadow-[0_14px_40px_rgba(2,132,199,0.16)] dark:border-sky-400/80 dark:shadow-[0_14px_44px_rgba(14,165,233,0.22)] sm:w-64">
                 <img
                   src={PROFILE.headshot}
-                  alt="Arjun PV — portrait headshot"
+                  alt="Portrait headshot of Arjun PV"
+                  width={256}
+                  height={256}
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
@@ -118,14 +123,14 @@ export const Hero: React.FC = () => {
                   B.Tech AI &amp; DS · JCT College · CGPA 8.01
                 </p>
                 <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-sky-700 dark:text-sky-400">
-                  Google Gemini Ambassador · GfG Campus Mantri
+                  Google Student Ambassador · GfG Campus Mantri
                 </p>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Full-Width Key Metrics Row (below split, clean unboxed cells) */}
+        {/* Full-Width Key Metrics Row (separated stats, honest labels) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -140,7 +145,7 @@ export const Hero: React.FC = () => {
               <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">
                 {m.label}
               </p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs leading-snug text-slate-600 dark:text-slate-400">
                 {m.context}
               </p>
             </div>
@@ -150,7 +155,7 @@ export const Hero: React.FC = () => {
         <div className="mt-6 flex justify-center md:justify-end">
           <a
             href="#about"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
           >
             <span>Scroll to explore</span>
             <ArrowDown className="h-3.5 w-3.5" />
@@ -163,7 +168,7 @@ export const Hero: React.FC = () => {
         className="overflow-hidden border-t border-slate-200/80 bg-white py-3 dark:border-white/10 dark:bg-[#080B12]"
         aria-hidden="true"
       >
-        <div className="marquee-track flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+        <div className="marquee-track flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span key={`${item}-${idx}`} className="flex items-center gap-8 whitespace-nowrap">
               <span>{item}</span>

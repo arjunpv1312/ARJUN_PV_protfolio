@@ -3,12 +3,11 @@ import { motion } from 'motion/react';
 import {
   Check,
   Copy,
-  Download,
+  FileText,
   Github,
   Linkedin,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
@@ -105,12 +104,12 @@ export const ContactSection: React.FC = () => {
             Let&apos;s build something meaningful together
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Open to AI/ML engineering internships, applied research collaborations, and technical speaking opportunities.
+            Open to AI/ML student internships, applied project collaborations, and technical talks. Contact via email or LinkedIn.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Direct Contact Details */}
+          {/* Direct Contact Details — Email, LinkedIn & GitHub only (no phone number) */}
           <div className="space-y-4 lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#0C1018]">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -131,6 +130,7 @@ export const ContactSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
+                    aria-label="Copy email address"
                     className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-sky-500 hover:text-sky-700 dark:border-white/15 dark:text-slate-300 dark:hover:border-sky-400 dark:hover:text-sky-400"
                   >
                     {copiedEmail ? (
@@ -145,16 +145,6 @@ export const ContactSection: React.FC = () => {
                       </>
                     )}
                   </button>
-                </div>
-
-                <div className="flex items-center gap-3 py-3">
-                  <Phone className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
-                  <a
-                    href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                    className="font-mono text-xs font-medium text-slate-800 hover:text-sky-700 dark:text-slate-200 dark:hover:text-sky-400"
-                  >
-                    {PROFILE.phone}
-                  </a>
                 </div>
 
                 <div className="flex items-center gap-3 py-3">
@@ -185,12 +175,11 @@ export const ContactSection: React.FC = () => {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href={PROFILE.resumePdf}
-                  download="Arjun_PV_AI_Resume.pdf"
+                  href={PROFILE.resumePage}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Resume PDF</span>
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>Resume</span>
                 </a>
               </div>
             </div>
@@ -238,7 +227,7 @@ export const ContactSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-3 py-2 text-sm font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                      className="px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                     >
                       Write another
                     </button>
@@ -261,7 +250,7 @@ export const ContactSection: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Jane Doe"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
                       />
                     </div>
                     <div>
@@ -278,7 +267,7 @@ export const ContactSection: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="jane@company.com"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -297,7 +286,7 @@ export const ContactSection: React.FC = () => {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="AI/ML Internship Opportunity or Collaboration"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
                     />
                   </div>
 
@@ -315,7 +304,7 @@ export const ContactSection: React.FC = () => {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share a quick note about the role, project, or timeline..."
-                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
+                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white dark:border-white/10 dark:bg-[#050508] dark:text-white dark:focus:border-sky-400"
                     />
                   </div>
 
@@ -329,7 +318,7 @@ export const ContactSection: React.FC = () => {
                   )}
 
                   <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       Prepares a pre-filled email straight to {PROFILE.email}.
                     </p>
                     <button

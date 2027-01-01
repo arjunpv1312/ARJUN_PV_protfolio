@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
+import { ArrowLeft } from 'lucide-react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { FeaturedCarousel } from './components/FeaturedCarousel';
@@ -14,10 +15,17 @@ import { DocumentModal, type ActiveDocument } from './components/DocumentModal';
 import { ProjectModal } from './components/ProjectModal';
 import { PROJECTS } from './data/portfolio';
 
+const VALID_PATHS = new Set(['/', '/index.html']);
+
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof document === 'undefined') return true;
     return document.documentElement.classList.contains('dark');
+  });
+
+  const [isNotFound] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return !VALID_PATHS.has(window.location.pathname);
   });
 
   const [docList, setDocList] = useState<ActiveDocument[]>([]);
@@ -55,7 +63,23 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Tasteful click ripple feedback without hiding the native system cursor
+  // Handle unknown hash fragments gracefully without console errors or broken scroll
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash;
+      if (!hash || hash === '#') return;
+      const targetId = hash.slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto' });
+      }
+    };
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
+  }, []);
+
+  // Tasteful click ripple feedback honoring prefers-reduced-motion (transform + opacity only)
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -88,15 +112,43 @@ export default function App() {
       anim.onfinish = () => ring.remove();
     };
 
-    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     return () => window.removeEventListener('pointerdown', onPointerDown);
   }, []);
+
+  if (isNotFound) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-6 text-center text-[#0F172A] dark:bg-[#050508] dark:text-[#F1F5F9]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky-700 dark:text-sky-400">
+            404 · Page Not Found
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">
+            This page doesn&apos;t exist
+          </h1>
+          <p className="mt-3 max-w-md text-sm text-slate-600 dark:text-slate-400">
+            The link you followed may be outdated or misspelled. Head back to Arjun PV&apos;s portfolio to view projects, experience, and verified credentials.
+          </p>
+          <a
+            href="/"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Portfolio</span>
+          </a>
+        </div>
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#050508] dark:text-[#F1F5F9]">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
-        <main>
+        <main id="main-content" tabIndex={-1} className="outline-none">
           <Hero />
           <FeaturedCarousel onOpenCollection={openDocumentCollection} />
           <AboutSection />

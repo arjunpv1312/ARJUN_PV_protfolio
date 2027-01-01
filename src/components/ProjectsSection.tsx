@@ -32,13 +32,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         >
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400">
-              Selected Engineering Work
+              Applied AI &amp; Web Projects
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">
-              Case studies with problem, solution, and impact
+              Leading with applied AI, NLP &amp; GenAI builds
             </h2>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-              Select any project to inspect its architecture flow, role, and full engineering highlights.
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              Select any project to inspect its architecture flow, role, and implementation highlights.
             </p>
           </div>
           <a
@@ -73,7 +73,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     {project.subtitle}
                   </p>
                 </div>
-                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
                   {project.year}
                 </span>
               </div>
@@ -92,7 +92,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     <p className="font-mono text-lg font-semibold text-slate-950 tabular-nums dark:text-white">
                       {m.value}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
                       {m.label}
                     </p>
                   </div>
@@ -115,7 +115,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 </li>
               </ul>
 
-              <p className="mt-5 font-mono text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-5 font-mono text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
                 {project.stack}
               </p>
 
@@ -157,8 +157,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           ))}
         </div>
 
-        {/* Additional Builds */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {/* Additional Builds (balanced 2x2 grid) */}
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
           {additional.map(({ p: project, idx }) => (
             <article
               key={project.id}

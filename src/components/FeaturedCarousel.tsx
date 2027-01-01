@@ -104,6 +104,9 @@ export const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({
                     src={cred.src}
                     alt={cred.title}
                     loading="lazy"
+                    decoding="async"
+                    width={300}
+                    height={188}
                     className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (

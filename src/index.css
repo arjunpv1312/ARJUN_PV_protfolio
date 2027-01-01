@@ -30,10 +30,47 @@
     font-family: var(--font-display);
     text-wrap: balance;
   }
+
+  /* Clear visible keyboard focus indicator across light and dark modes */
+  :focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #38bdf8;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+}
+
+.dark .skip-link {
+  background: #38bdf8;
+  color: #050508;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* Subtle atmospheric dot matrix for hero canvas */
@@ -60,6 +97,7 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
 }
 
 .marquee-track:hover {
@@ -67,7 +105,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .marquee-track {
     animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

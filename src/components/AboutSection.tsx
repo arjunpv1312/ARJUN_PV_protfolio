@@ -35,10 +35,10 @@ export const AboutSection: React.FC = () => {
           className="mb-12 max-w-3xl"
         >
           <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400">
-            Executive Summary
+            About
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">
-            Shipping practical AI from prototype to production
+            Turning applied ML &amp; LLM ideas into working web apps
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
             {PROFILE.elevatorPitch}
@@ -135,11 +135,11 @@ export const AboutSection: React.FC = () => {
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
                     <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.percent}%` }}
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: skill.percent / 100 }}
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full rounded-full bg-sky-600 dark:bg-sky-400"
+                      className="h-full w-full origin-left rounded-full bg-sky-600 will-change-transform dark:bg-sky-400"
                     />
                   </div>
                   <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
