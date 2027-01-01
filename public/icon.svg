@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="22%" cy="14%" r="86%">
+      <stop offset="0%" stop-color="#1e2a5c" />
+      <stop offset="55%" stop-color="#0b1024" />
+      <stop offset="100%" stop-color="#060814" />
+    </radialGradient>
+    <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg-glow)" />
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="url(#ring-grad)" stroke-width="10" opacity="0.88" />
+  <text x="256" y="316" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="208" font-weight="800" letter-spacing="-8" fill="#f1f5f9">AP</text>
+</svg>

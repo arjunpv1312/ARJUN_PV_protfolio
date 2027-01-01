@@ -1,6 +1,7 @@
 import React from 'react';
 import { FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
@@ -16,7 +17,8 @@ export const Footer: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-center gap-4 text-slate-600 dark:text-slate-400">
+          <PWAInstallButton />
           <a
             href={PROFILE.github}
             target="_blank"

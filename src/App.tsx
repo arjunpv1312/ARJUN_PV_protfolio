@@ -12,6 +12,7 @@ import { ImpactSection } from './components/ImpactSection';
 import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import type { ActiveDocument } from './components/DocumentModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PROJECTS } from './data/portfolio';
@@ -166,6 +167,7 @@ export default function App() {
             <ContactSection />
           </main>
           <Footer />
+          <OfflineIndicator />
           {docIndex !== null && (
             <ErrorBoundary
               label="Document viewer"
