@@ -59,15 +59,19 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft' && hasMultiple) goPrev();
-      if (e.key === 'ArrowRight' && hasMultiple) goNext();
+      if (e.key === 'ArrowLeft' && hasMultiple && currentIndex !== null) {
+        onNavigate((currentIndex - 1 + items.length) % items.length);
+      }
+      if (e.key === 'ArrowRight' && hasMultiple && currentIndex !== null) {
+        onNavigate((currentIndex + 1) % items.length);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  });
+  }, [isOpen, hasMultiple, currentIndex, items.length, onClose, onNavigate]);
 
   return (
     <AnimatePresence>

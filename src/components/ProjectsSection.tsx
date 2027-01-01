@@ -9,7 +9,7 @@ interface ProjectsSectionProps {
 
 const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Builds' },
-  { id: 'ai', label: 'AI & GenAI' },
+  { id: 'ai', label: 'AI & LLMs' },
   { id: 'impact', label: 'Social Impact' },
   { id: 'fullstack', label: 'Full-Stack & MCP' },
   { id: 'vision', label: 'Vision & Web' },
@@ -51,10 +51,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         >
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400">
-              Applied AI &amp; Web Projects
+              AI Engineering &amp; Web Projects
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">
-              Leading with applied AI, NLP &amp; GenAI builds
+              Shipped AI Engineer builds — LLMs, agents &amp; full-stack apps
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               Select any project to inspect its architecture flow, role, and implementation highlights.
@@ -222,10 +222,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {additional.map(({ p: project, idx }) => (
-            <article
-              key={project.id}
-              className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-5 transition hover:border-slate-300 dark:border-white/10 dark:bg-[#080B12] dark:hover:border-white/20"
+          {additional.map(({ p: project, idx }, order) => (
+            <motion.article
+              key={`${filter}-${project.id}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: Math.min(order * 0.04, 0.24), ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-5 transition hover:-translate-y-0.5 hover:border-sky-500/50 dark:border-white/10 dark:bg-[#080B12] dark:hover:border-sky-400/40"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -287,7 +290,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   )}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
           </div>
         </div>

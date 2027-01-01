@@ -38,7 +38,7 @@ export const AboutSection: React.FC = () => {
             About
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">
-            Turning applied ML &amp; LLM ideas into working web apps
+            Engineering LLM, agent &amp; AI web systems for real users
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
             {PROFILE.elevatorPitch}

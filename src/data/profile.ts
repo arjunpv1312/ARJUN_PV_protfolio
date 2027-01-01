@@ -3,9 +3,9 @@ import type { ExperienceItem, ProficiencySkill, SkillLevel, TimelineEvent, Timel
 export const PROFILE = {
   name: 'Arjun PV',
   monogram: 'AP',
-  role: 'AI & Data Science Student',
-  headline: 'Building Applied AI & ML Projects',
-  lead: 'AI & Data Science student building applied ML, NLP and Generative AI projects with Python, TypeScript, Flask, FastAPI, Celery/Redis, and the Gemini API.',
+  role: 'Aspiring AI Engineer · B.Tech AI & DS',
+  headline: 'Engineering AI, LLM & Full-Stack Systems',
+  lead: 'Targeting AI Engineer roles — building LLM workflows, agentic tools, NLP pipelines, and full-stack AI web applications with Python, TypeScript, FastAPI, Flask, Celery/Redis, and the Gemini API.',
   location: 'Palakkad, Kerala, India',
   email: 'pvarjun527@gmail.com',
   headshot: '/assets/aistudio/linkedin_pic_1777799493638_dec68d51.webp',
@@ -35,14 +35,14 @@ export const PROFILE = {
     },
   ],
   elevatorPitch:
-    'I am a B.Tech AI & Data Science student at JCT College of Engineering and Technology focused on turning models and LLM workflows into working web applications. Ranked #57 nationally, top 1% of 5,000+ participants, Career Readiness Challenge 2026, and winner of Most Deployable Project at Tech for Good 2026 across 23 teams.',
+    'I am a B.Tech AI & Data Science student at JCT College of Engineering and Technology targeting AI Engineer roles — turning LLMs, agentic workflows, and ML models into deployed web applications. Ranked #57 nationally, top 1% of 5,000+ participants, Career Readiness Challenge 2026, and winner of Most Deployable Project at Tech for Good 2026 across 23 teams.',
   valueProps: [
     {
-      title: 'Full-stack ML delivery',
+      title: 'End-to-end AI engineering',
       detail: 'Builds containerized APIs, async Celery/Redis queues, rate limiting, and deployed cloud demos instead of notebook-only experiments.',
     },
     {
-      title: 'Measured ML & LLM reliability',
+      title: 'Production LLM & model reliability',
       detail: 'Validates classifiers with stratified cross-validation and builds multi-model Gemini fallback chains to handle HTTP 429 quota limits.',
     },
     {
@@ -51,7 +51,7 @@ export const PROFILE = {
     },
   ],
   quickFacts: [
-    { label: 'Focus', value: 'Applied ML · NLP · GenAI' },
+    { label: 'Target Role', value: 'AI Engineer · LLM & GenAI' },
     { label: 'Location', value: 'Palakkad, Kerala' },
     { label: 'Degree', value: 'B.Tech AI & DS (2024–2028)' },
     { label: 'CGPA', value: '8.01 / 10.0' },
@@ -94,8 +94,8 @@ export const PROFILE = {
     },
     {
       category: 'Web, Data & Cloud',
-      items: 'Flask · FastAPI · Express · React 19 · Next.js · Node.js · Celery · Redis · PostgreSQL · Supabase · Docker · Google Cloud Run · Render · Netlify',
-      detail: 'Containerized deployments, async workers, real-time progress streaming, and row-level security.',
+      items: 'Flask · FastAPI · Express · React 19 · Next.js · Node.js · MCP · Celery · Redis · PostgreSQL · Supabase · Docker · Google Cloud Run · Render · Netlify',
+      detail: 'Containerized deployments, async workers, real-time progress streaming, Model Context Protocol tools, and row-level security.',
     },
   ],
 };

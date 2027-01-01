@@ -96,7 +96,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         <div
           role="radiogroup"
           aria-label="Color themes"
-          className="absolute right-0 z-[70] mt-2 w-64 rounded-xl border border-slate-200 bg-white/96 p-1.5 shadow-xl backdrop-blur-md dark:border-white/12 dark:bg-[#0C1018]/96"
+          className="absolute right-0 z-[70] mt-2 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl backdrop-blur-md dark:border-white/12 dark:bg-[#0C1018]"
         >
           <p className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
             Ambient Themes

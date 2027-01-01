@@ -5,7 +5,7 @@ import { MARQUEE_ITEMS, PROFILE } from '../data/portfolio';
 import { SafeImage } from './SafeImage';
 
 const HEADLINE_WORDS = PROFILE.headline.split(' ');
-const ACCENT_WORD_INDICES = new Set([2, 3, 4]); // Highlights "AI & ML"
+const ACCENT_WORD_INDICES = new Set([1, 2, 3]); // Highlights "AI, LLM &"
 
 export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
@@ -127,7 +127,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400"
             >
-              {PROFILE.role} · Open to Internships &amp; Collabs
+              {PROFILE.role} · Open to AI Engineer Roles
             </motion.p>
 
             <h1

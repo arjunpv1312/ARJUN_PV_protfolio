@@ -60,6 +60,7 @@ export default defineConfig(() => {
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [
             /^\/api\//,
+            /^\/assets\//,
             /^\/resume\.html$/,
             /^\/google.*\.html$/,
             /\.pdf$/i,
@@ -108,8 +109,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
     ],
