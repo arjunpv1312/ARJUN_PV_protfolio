@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, ArrowRight, FileText, Mail } from 'lucide-react';
 import { MARQUEE_ITEMS, PROFILE } from '../data/portfolio';
+import { SafeImage } from './SafeImage';
 
 export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
@@ -104,9 +105,11 @@ export const Hero: React.FC = () => {
           >
             <div className="relative flex flex-col items-center rounded-2xl border border-slate-200 bg-white/90 p-7 shadow-sm dark:border-white/10 dark:bg-[#0C1018]/90 md:p-8">
               <div className="relative aspect-square w-56 overflow-hidden rounded-full border-2 border-sky-600/80 shadow-[0_14px_40px_rgba(2,132,199,0.16)] dark:border-sky-400/80 dark:shadow-[0_14px_44px_rgba(14,165,233,0.22)] sm:w-64">
-                <img
+                <SafeImage
                   src={PROFILE.headshot}
                   alt="Portrait headshot of Arjun PV"
+                  fallbackLabel={PROFILE.name}
+                  fallbackVariant="avatar"
                   width={256}
                   height={256}
                   fetchPriority="high"

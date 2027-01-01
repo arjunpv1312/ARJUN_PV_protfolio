@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Eye, FileText } from 'lucide-react';
 import { CREDENTIALS, FEATURED_CREDENTIAL_IDS } from '../data/portfolio';
 import type { ActiveDocument } from './DocumentModal';
+import { SafeImage } from './SafeImage';
 
 interface FeaturedCarouselProps {
   onOpenCollection: (docs: ActiveDocument[], index: number) => void;
@@ -100,9 +101,12 @@ export const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-slate-100 dark:border-white/10 dark:bg-[#050508]">
                 {cred.type === 'image' ? (
-                  <img
+                  <SafeImage
                     src={cred.src}
                     alt={cred.title}
+                    fallbackLabel={cred.title}
+                    fallbackSublabel={cred.issuer}
+                    fallbackVariant="card"
                     loading="lazy"
                     decoding="async"
                     width={300}

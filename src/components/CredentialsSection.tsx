@@ -8,6 +8,7 @@ import {
   type ProofDocument,
 } from '../data/portfolio';
 import type { ActiveDocument } from './DocumentModal';
+import { SafeImage } from './SafeImage';
 
 interface CredentialsSectionProps {
   onOpenCollection: (docs: ActiveDocument[], index: number) => void;
@@ -87,9 +88,12 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           aria-label={`Open ${cred.title}`}
         >
           {cred.type === 'image' ? (
-            <img
+            <SafeImage
               src={cred.src}
               alt={cred.title}
+              fallbackLabel={cred.title}
+              fallbackSublabel={ISSUER_SHORT_LABELS[cred.category]}
+              fallbackVariant="card"
               loading="lazy"
               decoding="async"
               width={480}

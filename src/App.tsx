@@ -13,6 +13,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DocumentModal, type ActiveDocument } from './components/DocumentModal';
 import { ProjectModal } from './components/ProjectModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { PROJECTS } from './data/portfolio';
 
 const VALID_PATHS = new Set(['/', '/index.html']);
@@ -142,36 +143,56 @@ export default function App() {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#050508] dark:text-[#F1F5F9]">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
-        <main id="main-content" tabIndex={-1} className="outline-none">
-          <Hero />
-          <FeaturedCarousel onOpenCollection={openDocumentCollection} />
-          <AboutSection />
-          <TimelineSection onOpenCollection={openDocumentCollection} />
-          <ExperienceSection onOpenCollection={openDocumentCollection} />
-          <ProjectsSection onOpenProject={setProjectIndex} />
-          <CredentialsSection onOpenCollection={openDocumentCollection} />
-          <ContactSection />
-        </main>
-        <Footer />
-        <DocumentModal
-          items={docList}
-          currentIndex={docIndex}
-          onNavigate={setDocIndex}
-          onClose={closeDocumentModal}
-        />
-        <ProjectModal
-          projects={PROJECTS}
-          currentIndex={projectIndex}
-          onNavigate={setProjectIndex}
-          onClose={() => setProjectIndex(null)}
-        />
-      </div>
-    </MotionConfig>
+    <ErrorBoundary variant="page">
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#050508] dark:text-[#F1F5F9]">
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+          <main id="main-content" tabIndex={-1} className="outline-none">
+            <Hero />
+            <ErrorBoundary label="Featured certificates">
+              <FeaturedCarousel onOpenCollection={openDocumentCollection} />
+            </ErrorBoundary>
+            <AboutSection />
+            <TimelineSection onOpenCollection={openDocumentCollection} />
+            <ExperienceSection onOpenCollection={openDocumentCollection} />
+            <ErrorBoundary label="Projects section">
+              <ProjectsSection onOpenProject={setProjectIndex} />
+            </ErrorBoundary>
+            <ErrorBoundary label="Credentials archive">
+              <CredentialsSection onOpenCollection={openDocumentCollection} />
+            </ErrorBoundary>
+            <ContactSection />
+          </main>
+          <Footer />
+          <ErrorBoundary
+            label="Document viewer"
+            resetKey={docIndex}
+            onReset={closeDocumentModal}
+          >
+            <DocumentModal
+              items={docList}
+              currentIndex={docIndex}
+              onNavigate={setDocIndex}
+              onClose={closeDocumentModal}
+            />
+          </ErrorBoundary>
+          <ErrorBoundary
+            label="Project case study viewer"
+            resetKey={projectIndex}
+            onReset={() => setProjectIndex(null)}
+          >
+            <ProjectModal
+              projects={PROJECTS}
+              currentIndex={projectIndex}
+              onNavigate={setProjectIndex}
+              onClose={() => setProjectIndex(null)}
+            />
+          </ErrorBoundary>
+        </div>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }
