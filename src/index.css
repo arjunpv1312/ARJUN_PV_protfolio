@@ -319,6 +319,66 @@ html[data-theme="daylight"] .bg-\[\#F8FAFC\] {
   will-change: transform;
 }
 
+/* Cursor-reactive spotlight card glow (zero React re-renders) */
+.spotlight-card {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  transition: opacity 0.22s ease;
+  background: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--theme-focus) 14%, transparent),
+    transparent 64%
+  );
+  z-index: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.magnetic-wrap {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Smooth loading shimmer skeleton for on-demand previews */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-surface {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 25%,
+    rgba(148, 163, 184, 0.2) 50%,
+    rgba(148, 163, 184, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -326,11 +386,17 @@ html[data-theme="daylight"] .bg-\[\#F8FAFC\] {
   .marquee-track,
   .ambient-backdrop,
   .hero-orbit-ring,
-  .hero-orbit-ring-reverse {
+  .hero-orbit-ring-reverse,
+  .shimmer-surface {
     animation: none;
   }
-  .hero-3d-card {
+  .hero-3d-card,
+  .spotlight-card,
+  .magnetic-wrap {
     transform: none !important;
+  }
+  .spotlight-card::before {
+    display: none;
   }
   * {
     transition-duration: 0.01ms !important;

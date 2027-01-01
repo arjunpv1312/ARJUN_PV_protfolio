@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Award, Github, Maximize2 } from 'lucide-react';
 import { AWARDS, PROJECTS, type ProjectCategory } from '../data/portfolio';
+import { SpotlightCard } from './SpotlightCard';
 
 interface ProjectsSectionProps {
   onOpenProject: (projectIndex: number) => void;
@@ -75,14 +76,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         {/* Featured AI/ML Projects */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {featured.map(({ p: project, idx }, order) => (
-            <motion.article
+            <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: order * 0.08 }}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-sky-500/60 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/50"
+              className="h-full"
             >
+              <SpotlightCard
+                maxTilt={3.5}
+                className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 hover:border-sky-500/60 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/50"
+              >
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -172,7 +177,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   )}
                 </div>
               </div>
-            </motion.article>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
 
@@ -223,13 +229,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {additional.map(({ p: project, idx }, order) => (
-            <motion.article
+            <motion.div
               key={`${filter}-${project.id}`}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.32, delay: Math.min(order * 0.04, 0.24), ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-5 transition hover:-translate-y-0.5 hover:border-sky-500/50 dark:border-white/10 dark:bg-[#080B12] dark:hover:border-sky-400/40"
+              className="h-full"
             >
+              <SpotlightCard
+                maxTilt={2.5}
+                className="flex h-full flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-5 hover:border-sky-500/50 dark:border-white/10 dark:bg-[#080B12] dark:hover:border-sky-400/40"
+              >
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   {project.title}
@@ -290,7 +300,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   )}
                 </div>
               </div>
-            </motion.article>
+              </SpotlightCard>
+            </motion.div>
           ))}
           </div>
         </div>

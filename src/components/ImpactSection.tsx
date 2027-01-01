@@ -2,7 +2,9 @@ import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Eye, Github, Leaf, Users } from 'lucide-react';
 import { CREDENTIALS, IMPACT_INITIATIVES } from '../data/portfolio';
+import { prefetchDocumentPreview } from '../utils/prefetch';
 import type { ActiveDocument } from './DocumentModal';
+import { SpotlightCard } from './SpotlightCard';
 
 interface ImpactSectionProps {
   onOpenCollection: (docs: ActiveDocument[], index: number) => void;
@@ -72,16 +74,18 @@ export const ImpactSection: React.FC<ImpactSectionProps> = ({
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {IMPACT_INITIATIVES.map((item, idx) => (
-            <motion.article
+            <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: Math.min(idx * 0.06, 0.24) }}
-              className={`flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-sky-500/60 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/50 ${
-                idx === 0 ? 'lg:col-span-2' : ''
-              }`}
+              className={idx === 0 ? 'lg:col-span-2' : ''}
             >
+              <SpotlightCard
+                maxTilt={2.5}
+                className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 hover:border-sky-500/60 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/50"
+              >
               <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-white/10">
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-sky-700 dark:text-sky-400">
@@ -138,6 +142,14 @@ export const ImpactSection: React.FC<ImpactSectionProps> = ({
                 {item.proofId && credentialById.has(item.proofId) && (
                   <button
                     type="button"
+                    onPointerEnter={() => {
+                      const cred = credentialById.get(item.proofId!);
+                      if (cred) prefetchDocumentPreview(cred.src);
+                    }}
+                    onFocus={() => {
+                      const cred = credentialById.get(item.proofId!);
+                      if (cred) prefetchDocumentPreview(cred.src);
+                    }}
                     onClick={() => openProof(item.proofId!)}
                     className="inline-flex items-center gap-1 text-slate-700 transition hover:text-sky-700 dark:text-slate-200 dark:hover:text-sky-400"
                   >
@@ -146,7 +158,8 @@ export const ImpactSection: React.FC<ImpactSectionProps> = ({
                   </button>
                 )}
               </div>
-            </motion.article>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
       </div>

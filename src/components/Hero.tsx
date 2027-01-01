@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { ArrowDown, ArrowRight, FileText, Mail } from 'lucide-react';
 import { MARQUEE_ITEMS, PROFILE } from '../data/portfolio';
 import { SafeImage } from './SafeImage';
+import { MagneticWrap } from './MagneticButton';
+import { AnimatedCounter } from './AnimatedCounter';
 
 const HEADLINE_WORDS = PROFILE.headline.split(' ');
 const ACCENT_WORD_INDICES = new Set([1, 2, 3]); // Highlights "AI, LLM &"
@@ -173,21 +175,25 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 flex flex-wrap items-center gap-3.5"
             >
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-              >
-                <span>Explore My Work</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
+              <MagneticWrap strength={0.26}>
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                >
+                  <span>Explore My Work</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              </MagneticWrap>
 
-              <a
-                href={PROFILE.resumePage}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-700 dark:border-white/15 dark:bg-[#0C1018] dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-400"
-              >
-                <FileText className="h-4 w-4" />
-                <span>View Resume (Print/PDF)</span>
-              </a>
+              <MagneticWrap strength={0.2}>
+                <a
+                  href={PROFILE.resumePage}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-700 dark:border-white/15 dark:bg-[#0C1018] dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-400"
+                >
+                  <FileText className="h-4 w-4" />
+                  <span>View Resume (Print/PDF)</span>
+                </a>
+              </MagneticWrap>
 
               <a
                 href="#contact"
@@ -313,7 +319,7 @@ export const Hero: React.FC = () => {
           {PROFILE.metrics.map((m) => (
             <div key={m.label} className="px-4 py-5 first:pl-0 md:px-6 md:py-6">
               <p className="font-mono text-2xl font-semibold tracking-tight text-slate-950 tabular-nums dark:text-white md:text-3xl">
-                {m.value}
+                <AnimatedCounter value={m.value} />
               </p>
               <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">
                 {m.label}

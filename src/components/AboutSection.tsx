@@ -6,6 +6,7 @@ import {
   PROFILE,
   type SkillLevel,
 } from '../data/portfolio';
+import { AnimatedCounter } from './AnimatedCounter';
 
 type SkillFilter = 'All' | SkillLevel;
 const LEVEL_FILTERS: SkillFilter[] = ['All', 'Advanced', 'Intermediate', 'Hands-On'];
@@ -130,7 +131,7 @@ export const AboutSection: React.FC = () => {
                       {skill.name}
                     </span>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-sky-700 dark:text-sky-400">
-                      {skill.level}
+                      {skill.level} · <AnimatedCounter value={`${skill.percent}%`} durationMs={750} />
                     </span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">

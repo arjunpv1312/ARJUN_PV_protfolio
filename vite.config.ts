@@ -54,6 +54,7 @@ export default defineConfig(() => {
           globIgnores: [
             '**/assets/aistudio/*.pdf',
             '**/assets/aistudio/*.webp',
+            '**/assets/previews/*.webp',
             'google*.html',
             'og-image.png',
           ],
@@ -95,7 +96,7 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: /\/assets\/aistudio\/.*\.(?:webp|pdf)$/i,
+              urlPattern: /\/assets\/(?:aistudio|previews)\/.*\.(?:webp|pdf)$/i,
               handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'portfolio-credentials-on-demand',

@@ -1,14 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { BadgeCheck, BookOpen, Eye, FileText, Search } from 'lucide-react';
+import { BadgeCheck, BookOpen, Eye, Search } from 'lucide-react';
 import {
   CREDENTIAL_FILTERS,
   CREDENTIALS,
   type CredentialCategory,
   type ProofDocument,
 } from '../data/portfolio';
+import { getPrimaryPreview, prefetchDocumentPreview } from '../utils/prefetch';
 import type { ActiveDocument } from './DocumentModal';
 import { SafeImage } from './SafeImage';
+import { SpotlightCard } from './SpotlightCard';
 
 interface CredentialsSectionProps {
   onOpenCollection: (docs: ActiveDocument[], index: number) => void;
@@ -77,9 +79,12 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
   const renderCard = (cred: ProofDocument) => {
     const docIdx = indexById.get(cred.id) ?? 0;
     return (
-      <article
+      <SpotlightCard
         key={cred.id}
-        className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-sky-500/60 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/50"
+        maxTilt={3}
+        onMouseEnter={() => prefetchDocumentPreview(cred.src)}
+        onFocus={() => prefetchDocumentPreview(cred.src)}
+        className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white hover:border-sky-500/60 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/50"
       >
         <button
           type="button"
@@ -87,45 +92,25 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-slate-100 text-left dark:border-white/10 dark:bg-[#050508]"
           aria-label={`Open ${cred.title}`}
         >
-          {cred.type === 'image' ? (
-            <SafeImage
-              src={cred.src}
-              alt={cred.title}
-              fallbackLabel={cred.title}
-              fallbackSublabel={ISSUER_SHORT_LABELS[cred.category]}
-              fallbackVariant="card"
-              loading="lazy"
-              decoding="async"
-              width={480}
-              height={300}
-              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col justify-between bg-slate-50 p-5 dark:bg-[#0A0F19]">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-sky-700 dark:text-sky-400">
-                  {ISSUER_SHORT_LABELS[cred.category]}
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase text-slate-600 dark:text-slate-400">
-                  <FileText className="h-3.5 w-3.5" />
-                  PDF
-                </span>
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                  {cred.issuer}
-                </p>
-                <p className="mt-1 line-clamp-2 font-display text-base font-bold leading-snug text-slate-900 dark:text-white">
-                  {cred.title}
-                </p>
-              </div>
-            </div>
-          )}
+          <SafeImage
+            src={getPrimaryPreview(cred.src)}
+            alt={cred.title}
+            fallbackLabel={cred.title}
+            fallbackSublabel={ISSUER_SHORT_LABELS[cred.category]}
+            fallbackVariant="card"
+            loading="lazy"
+            decoding="async"
+            width={480}
+            height={300}
+            className="h-full w-full bg-white object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+          />
         </button>
 
         <div className="flex flex-1 flex-col p-5">
           <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-400">
-            <span className="truncate">{cred.date}</span>
+            <span className="truncate">
+              {cred.date} · {cred.type.toUpperCase()}
+            </span>
             {cred.credentialId && (
               <span className="shrink-0 truncate">ID: {cred.credentialId}</span>
             )}
@@ -147,10 +132,10 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
             className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-sky-600 hover:bg-sky-50 hover:text-sky-800 dark:border-white/15 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:bg-sky-500/10 dark:hover:text-sky-300"
           >
             <Eye className="h-3.5 w-3.5" />
-            <span>View Certificate</span>
+            <span>Preview Certificate</span>
           </button>
         </div>
-      </article>
+      </SpotlightCard>
     );
   };
 

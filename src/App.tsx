@@ -13,6 +13,8 @@ import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { ArchitecturePipelineSection } from './components/ArchitecturePipelineSection';
+import { FloatingDock } from './components/FloatingDock';
 import type { ActiveDocument } from './components/DocumentModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PROJECTS } from './data/portfolio';
@@ -155,6 +157,9 @@ export default function App() {
             <AboutSection />
             <TimelineSection onOpenCollection={openDocumentCollection} />
             <ExperienceSection onOpenCollection={openDocumentCollection} />
+            <ErrorBoundary label="AI Architecture Pipeline">
+              <ArchitecturePipelineSection />
+            </ErrorBoundary>
             <ErrorBoundary label="Projects section">
               <ProjectsSection onOpenProject={setProjectIndex} />
             </ErrorBoundary>
@@ -167,6 +172,7 @@ export default function App() {
             <ContactSection />
           </main>
           <Footer />
+          <FloatingDock />
           <OfflineIndicator />
           {docIndex !== null && (
             <ErrorBoundary

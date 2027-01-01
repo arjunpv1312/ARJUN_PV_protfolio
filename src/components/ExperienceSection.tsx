@@ -2,7 +2,9 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { FileCheck2 } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolio';
+import { prefetchDocumentPreview } from '../utils/prefetch';
 import type { ActiveDocument } from './DocumentModal';
+import { SpotlightCard } from './SpotlightCard';
 
 interface ExperienceSectionProps {
   onOpenCollection: (docs: ActiveDocument[], index: number) => void;
@@ -44,14 +46,17 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             }));
 
             return (
-              <motion.article
+              <motion.div
                 key={exp.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-white/20 md:p-8"
               >
+                <SpotlightCard
+                  maxTilt={1.5}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 hover:border-sky-500/40 dark:border-white/10 dark:bg-[#0C1018] dark:hover:border-sky-400/35 md:p-8"
+                >
                 <div className="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 dark:border-white/10 md:flex-row md:items-baseline">
                   <div>
                     <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -90,6 +95,8 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                         <button
                           key={proof.src}
                           type="button"
+                          onPointerEnter={() => prefetchDocumentPreview(proof.src)}
+                          onFocus={() => prefetchDocumentPreview(proof.src)}
                           onClick={() => onOpenCollection(proofDocs, pIdx)}
                           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-700 dark:border-white/15 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400"
                         >
@@ -100,7 +107,8 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                     </div>
                   )}
                 </div>
-              </motion.article>
+                </SpotlightCard>
+              </motion.div>
             );
           })}
         </div>

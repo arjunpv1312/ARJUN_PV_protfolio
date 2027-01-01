@@ -6,6 +6,7 @@ import {
   TIMELINE_EVENTS,
   type TimelineKind,
 } from '../data/portfolio';
+import { prefetchDocumentPreview } from '../utils/prefetch';
 import type { ActiveDocument } from './DocumentModal';
 
 interface TimelineSectionProps {
@@ -134,6 +135,14 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
                 {event.proofId && (
                   <button
                     type="button"
+                    onPointerEnter={() => {
+                      const cred = CREDENTIALS.find((c) => c.id === event.proofId);
+                      if (cred) prefetchDocumentPreview(cred.src);
+                    }}
+                    onFocus={() => {
+                      const cred = CREDENTIALS.find((c) => c.id === event.proofId);
+                      if (cred) prefetchDocumentPreview(cred.src);
+                    }}
                     onClick={() => openProofById(event.proofId!)}
                     className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-sky-600 hover:text-sky-700 dark:border-white/15 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400"
                   >
