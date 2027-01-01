@@ -1,20 +1,39 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Award, Github, Maximize2 } from 'lucide-react';
-import { AWARDS, PROJECTS } from '../data/portfolio';
+import { AWARDS, PROJECTS, type ProjectCategory } from '../data/portfolio';
 
 interface ProjectsSectionProps {
   onOpenProject: (projectIndex: number) => void;
 }
 
+const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
+  { id: 'all', label: 'All Builds' },
+  { id: 'ai', label: 'AI & GenAI' },
+  { id: 'impact', label: 'Social Impact' },
+  { id: 'fullstack', label: 'Full-Stack & MCP' },
+  { id: 'vision', label: 'Vision & Web' },
+];
+
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onOpenProject,
 }) => {
-  const featured = PROJECTS.map((p, idx) => ({ p, idx })).filter(
-    ({ p }) => p.featured
+  const [filter, setFilter] = useState<ProjectCategory>('all');
+
+  const featured = useMemo(
+    () => PROJECTS.map((p, idx) => ({ p, idx })).filter(({ p }) => p.featured),
+    []
   );
-  const additional = PROJECTS.map((p, idx) => ({ p, idx })).filter(
-    ({ p }) => !p.featured
+  const allAdditional = useMemo(
+    () => PROJECTS.map((p, idx) => ({ p, idx })).filter(({ p }) => !p.featured),
+    []
+  );
+  const additional = useMemo(
+    () =>
+      filter === 'all'
+        ? allAdditional
+        : allAdditional.filter(({ p }) => p.category === filter),
+    [allAdditional, filter]
   );
 
   return (
@@ -157,8 +176,52 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           ))}
         </div>
 
-        {/* Additional Builds (balanced 2x2 grid) */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        {/* Additional Live GitHub Builds with Category Filter */}
+        <div className="mt-12 border-t border-slate-200/80 pt-10 dark:border-white/10">
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400">
+                More from GitHub
+              </p>
+              <h3 className="mt-1 text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+                Additional shipped repositories ({allAdditional.length})
+              </h3>
+            </div>
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="tablist"
+              aria-label="Filter additional GitHub projects"
+            >
+              {PROJECT_FILTERS.map((item) => {
+                const count =
+                  item.id === 'all'
+                    ? allAdditional.length
+                    : allAdditional.filter(({ p }) => p.category === item.id).length;
+                const active = filter === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setFilter(item.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/6 dark:hover:text-white'
+                    }`}
+                  >
+                    {item.label}{' '}
+                    <span className="ml-0.5 font-mono opacity-80 tabular-nums">
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {additional.map(({ p: project, idx }) => (
             <article
               key={project.id}
@@ -226,6 +289,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               </div>
             </article>
           ))}
+          </div>
         </div>
 
         {/* Recognition & Honors strip */}

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
 import { Header } from './components/Header';
@@ -8,11 +8,11 @@ import { AboutSection } from './components/AboutSection';
 import { TimelineSection } from './components/TimelineSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { ImpactSection } from './components/ImpactSection';
 import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { DocumentModal, type ActiveDocument } from './components/DocumentModal';
-import { ProjectModal } from './components/ProjectModal';
+import type { ActiveDocument } from './components/DocumentModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PROJECTS } from './data/portfolio';
 import {
@@ -20,6 +20,13 @@ import {
   getInitialThemeId,
   type ThemeId,
 } from './data/themes';
+
+const LazyDocumentModal = lazy(() =>
+  import('./components/DocumentModal').then((m) => ({ default: m.DocumentModal }))
+);
+const LazyProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 const VALID_PATHS = new Set(['/', '/index.html']);
 
@@ -150,36 +157,47 @@ export default function App() {
             <ErrorBoundary label="Projects section">
               <ProjectsSection onOpenProject={setProjectIndex} />
             </ErrorBoundary>
+            <ErrorBoundary label="NGO & Social Impact section">
+              <ImpactSection onOpenCollection={openDocumentCollection} />
+            </ErrorBoundary>
             <ErrorBoundary label="Credentials archive">
               <CredentialsSection onOpenCollection={openDocumentCollection} />
             </ErrorBoundary>
             <ContactSection />
           </main>
           <Footer />
-          <ErrorBoundary
-            label="Document viewer"
-            resetKey={docIndex}
-            onReset={closeDocumentModal}
-          >
-            <DocumentModal
-              items={docList}
-              currentIndex={docIndex}
-              onNavigate={setDocIndex}
-              onClose={closeDocumentModal}
-            />
-          </ErrorBoundary>
-          <ErrorBoundary
-            label="Project case study viewer"
-            resetKey={projectIndex}
-            onReset={() => setProjectIndex(null)}
-          >
-            <ProjectModal
-              projects={PROJECTS}
-              currentIndex={projectIndex}
-              onNavigate={setProjectIndex}
-              onClose={() => setProjectIndex(null)}
-            />
-          </ErrorBoundary>
+          {docIndex !== null && (
+            <ErrorBoundary
+              label="Document viewer"
+              resetKey={docIndex}
+              onReset={closeDocumentModal}
+            >
+              <Suspense fallback={null}>
+                <LazyDocumentModal
+                  items={docList}
+                  currentIndex={docIndex}
+                  onNavigate={setDocIndex}
+                  onClose={closeDocumentModal}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          )}
+          {projectIndex !== null && (
+            <ErrorBoundary
+              label="Project case study viewer"
+              resetKey={projectIndex}
+              onReset={() => setProjectIndex(null)}
+            >
+              <Suspense fallback={null}>
+                <LazyProjectModal
+                  projects={PROJECTS}
+                  currentIndex={projectIndex}
+                  onNavigate={setProjectIndex}
+                  onClose={() => setProjectIndex(null)}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          )}
           </div>
         </div>
       </MotionConfig>
