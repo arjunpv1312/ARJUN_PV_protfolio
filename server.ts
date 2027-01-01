@@ -236,7 +236,25 @@ async function start(): Promise<void> {
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      plugins: [
+        {
+          name: 'disable-vite-client-ws',
+          enforce: 'post',
+          transform(code, id) {
+            if (id.replace(/\\/g, '/').endsWith('/vite/dist/client/client.mjs')) {
+              return code.replace(
+                'transport.connect(createHMRHandler(handleMessage));',
+                '/* HMR WebSocket disabled in middleware mode */'
+              );
+            }
+          },
+        },
+      ],
+      server: {
+        middlewareMode: true,
+        ws: false,
+        hmr: false,
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
